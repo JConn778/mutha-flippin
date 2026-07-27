@@ -1,0 +1,11 @@
+# Photos are large binaries + personal content — kept local, not in git.
+# inbox/ = original phone photos (~429 MB); work/ = regenerable downscaled copies.
+inbox/
+work/
+
+# SQLite runtime sidecars (flip.db itself IS tracked)
+flip.db-wal
+flip.db-shm
+
+# macOS / scratch
+.DS_Store

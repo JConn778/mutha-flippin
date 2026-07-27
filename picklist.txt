@@ -1,0 +1,59 @@
+001  t-shirt     (no brand)             tan / khaki
+002  t-shirt     American Eagle         navy
+003  hoodie      Colosseum              green
+004  crewneck    Under Armour           black
+005  t-shirt     Tommy Bahama           sage green
+006  crewneck    (no brand)             heather grey
+007  hoodie      Champion               black with red and white striped sleeve panels
+008  t-shirt     (no brand)             black / faded black
+009  hoodie      Stadium Athletics      red with black-lined hood
+010  polo        Moto Tonix             black with white and grey collar trim
+011  hoodie      Champion               maroon with grey hood lining
+012  crewneck    Salty Crew             slate blue with multicolour vertical stripes (yellow, red, olive, white)
+013  crewneck    Black Diamond          black
+014  hoodie      Colosseum              purple with gold hood lining
+015  crewneck    Madewell               ivory / cream with pink, ochre and blue horizontal stripe block
+016  polo        Bugle Boy              navy and cream vertical pinstripe with solid navy collar and cuffs
+017  polo        Gary Player            beige / tan heathered with olive collar
+018  polo        F&G Tech               red with white pinstripes
+019  polo        Izod                   faded slate blue with white and yellow birdseye collar trim
+020  polo        Tommy Bahama           periwinkle blue tonal tropical jacquard
+021  polo        Travis Mathew          grey-teal birdseye with pale mint interior
+022  polo        Old Varsity Brand      red
+023  polo        Brooks Brothers        light blue with navy, yellow and coral vertical stripes
+024  polo        Linksoul               cream / off-white with fine charcoal pinstripe
+025  polo        Cross Creek            navy and cream basketweave jacquard
+026  polo        Antigua                red with white shoulder piping
+027  button-up   PJ Paul Jones          brown with cream/tan pattern
+028  button-up   William Murray         heathered navy
+029  button-up   Bobby Chan             powder blue with cream floral print
+030  button-up   BC Ethic               cream / bone
+031  button-up   Columbia               cream / off-white with navy, slate blue and yellow print
+032  button-up   Mountain Hardwear      tan / cream with grey and charcoal plaid
+033  shorts      lululemon              tan / khaki with black liner
+034  shorts      Banana Republic        olive green with tonal palm-leaf line print
+035  hat         Mitchell & Ness        cream / bone with black underbrim
+036  polo        Zara                   light grey / dove grey
+037  hat         John Deere             forest green crown with tan / cream brim
+038  shorts      Goodfellow & Co        light grey / stone
+039  shorts      Goodfellow & Co        camel / tan
+040  polo        adidas Golf            pale lavender with navy and blue grid check
+041  polo        Alexander Julian Colours oatmeal / cream
+042  polo        Greg Norman            coral / salmon with fine white pinstripes
+043  polo        Chaps                  navy with bold red and white vertical stripes
+044  jacket      (no brand)             navy with red and cream colourblock panels
+045  hoodie      Disney                 black / faded black
+046  jacket      Coleman                cream, black and grey plaid
+047  hoodie      Under Armour           black with red drawcords
+048  shorts      Travis Mathew          blue-grey chambray / heathered denim look
+049  shorts      TravisMathew           dusty rose / clay pink
+050  t-shirt     (no brand)             heather grey
+051  shorts      Columbia               khaki / tan with orange interior waistband
+052  polo        Port Authority         dark forest green
+053  polo        Banana Republic        camel / tan with black and white tipped collar and cuffs
+054  polo        Brooks Brothers        navy / dark charcoal navy
+055  polo        Russell Athletic       heather red with tonal stripe
+056  button-up   Bonobos                slate blue / washed indigo
+057  button-up   GANT                   multicolour madras plaid - green, red, blue, purple and yellow
+058  jacket      Blizzard Entertainment black body with charcoal grey sleeves and orange pocket lining
+059  shorts      Nike Golf              khaki / tan
