@@ -310,6 +310,7 @@ function renderReprice(){
     const bits=[];
     if(s.observed_price!=null) bits.push(`<span class="num">${money(s.observed_price)}</span>`);
     if(s.adjustment_pct!=null) bits.push(`<span class="num">${s.adjustment_pct>0?"+":""}${s.adjustment_pct}%</span>`);
+    if(s.observed_price==null && s.adjustment_pct==null) bits.push(`<span class="dim">context only — no $/% , won't move price</span>`);
     const link=s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">link ↗</a>`:"";
     return `<div class="sig"><span class="k">${s.kind}</span>
       <div class="body">${esc(s.text)||'<span class="dim">(no note)</span>'}
@@ -355,11 +356,23 @@ async function recompute(){
   const c=j.calc;
   if(c.final==null){ $("#calc").innerHTML=`<div class="calc dim">No base price yet — add a comp price or set a market price first.</div>`; return; }
   const adj=c.adjustments.map(a=>`<div>${a.pct>0?"+":""}${a.pct}% — ${esc(a.text||a.kind)}</div>`).join("")||'<div class="dim">no % adjustments</div>';
+  const prev=c.prev_market;
+  let delta="";
+  if(prev!=null){
+    if(c.final===prev) delta=` <span class="dim">(unchanged from ${money(prev)})</span>`;
+    else delta=` <span class="dim">(was ${money(prev)}, ${c.final>prev?"+":"−"}${money(Math.abs(c.final-prev))})</span>`;
+  }
+  const unpriced=(c.unpriced||[]).length?`
+    <div style="margin-top:8px;color:var(--warn)">⚠ ${c.unpriced.length} signal(s) recorded but <b>not priced in</b> (they carry no $ or %):
+      ${c.unpriced.map(u=>`<div class="dim">• [${esc(u.kind)}] ${esc((u.text||"").slice(0,90))}${(u.text||"").length>90?"…":""}</div>`).join("")}
+      <div class="dim" style="margin-top:4px">To factor these in: add an <b>Adjustment %</b> or a <b>Comp price</b> to the signal — or ask Claude in chat to research a grounded premium and it'll add a cited comp.</div>
+    </div>`:"";
   $("#calc").innerHTML=`<div class="calc">
     <div>Base <b>${money(c.base)}</b> <span class="dim">(${esc(c.base_source)})</span></div>
     ${adj}
-    <div style="margin-top:6px">New market price: <span class="big">${money(c.final)}</span></div>
-    <button class="save" style="margin-top:8px" onclick="applyReprice()">Apply ${money(c.final)} to market price</button>
+    <div style="margin-top:6px">New market price: <span class="big">${money(c.final)}</span>${delta}</div>
+    ${unpriced}
+    ${c.final!==prev?`<button class="save" style="margin-top:8px" onclick="applyReprice()">Apply ${money(c.final)} to market price</button>`:`<div class="dim" style="margin-top:8px">Nothing to apply — the number is unchanged.</div>`}
   </div>`;
 }
 async function applyReprice(){

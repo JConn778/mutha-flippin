@@ -99,22 +99,29 @@ def compute_reprice(con, item_id):
     times the product of applied percentage adjustments. Returns a full breakdown
     so the number is always explainable — the engine never invents a value."""
     it = con.execute("SELECT market_price FROM items WHERE id=?", (item_id,)).fetchone()
+    prev = it["market_price"] if it else None
     sigs = [dict(r) for r in con.execute(
         "SELECT * FROM price_signals WHERE item_id=? AND applied=1", (item_id,))]
     comp_prices = [s["observed_price"] for s in sigs
                    if s["kind"] == "comp" and s["observed_price"] is not None]
-    base = median(comp_prices) if comp_prices else (it["market_price"] if it else None)
+    base = median(comp_prices) if comp_prices else prev
     base_src = ("median of %d entered comp price(s)" % len(comp_prices)
                 if comp_prices else "current market price (no comp prices entered)")
     adjustments = [{"text": s["text"], "kind": s["kind"], "pct": s["adjustment_pct"]}
                    for s in sigs if s["adjustment_pct"]]
+    # Signals that carry neither a price nor a % can't move the math — surface
+    # them so a "no change" result is never silent or mysterious.
+    unpriced = [{"kind": s["kind"], "text": s["text"]} for s in sigs
+                if s["observed_price"] is None and not s["adjustment_pct"]]
     final = base
     if final is not None:
         for a in adjustments:
             final *= (1 + a["pct"] / 100.0)
         final = round(final, 2)
     return {"base": base, "base_source": base_src, "adjustments": adjustments,
-            "final": final, "comp_prices": comp_prices}
+            "final": final, "comp_prices": comp_prices, "prev_market": prev,
+            "unpriced": unpriced,
+            "changed": final is not None and prev is not None and final != prev}
 
 
 def all_items(con):
