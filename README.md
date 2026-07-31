@@ -19,6 +19,17 @@ graphic, condition grade (Mint / Near Mint / Signs of Wear / Significant Wear), 
 three prices (paid / market / list), status (flip / kept / returned), and to add or
 remove photos. Edits write straight to `flip.db`. Runs on localhost only.
 
+**Save to GitHub** button — checkpoints the DB, commits, and pushes; a live indicator
+shows unsaved changes, so backing up never needs the terminal.
+
+**Repricing (evidence in, arithmetic out):** each item window has a *Market price & evidence*
+panel. Add signals — a comp (price + link), a value-changing detail, or a seasonal/demand
+shift (with a % you specify) — and **Recompute** does transparent arithmetic: base = median of
+your comp prices (or the current market), times the product of your % adjustments. It shows the
+full breakdown before you Apply and never invents a number. To *discover* an unknown premium
+(e.g. "does this club logo add value?"), that's a real web-research step — ask Claude and it
+records cited comps into the panel. Every market-price change stores a `market_rationale`.
+
 ## What's tracked here
 
 | Path | What it is |
