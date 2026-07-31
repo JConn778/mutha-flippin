@@ -42,6 +42,16 @@ def db():
     return con
 
 
+def num(val):
+    """Parse an optional number; '' or None -> None."""
+    if val is None or val == "":
+        return None
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return None
+
+
 def coerce(col, val):
     """Cast an incoming value to its column type, treating ''/None as NULL."""
     if val is None or val == "":
@@ -68,7 +78,43 @@ def item_payload(con, item_id):
         dict(r) for r in con.execute(
             "SELECT source, title, sold_price, notes FROM comps WHERE item_id=?", (item_id,))
     ]
+    row["signals"] = [
+        dict(r) for r in con.execute(
+            "SELECT id, kind, text, url, observed_price, adjustment_pct, applied "
+            "FROM price_signals WHERE item_id=? ORDER BY id", (item_id,))
+    ]
     return row
+
+
+def median(nums):
+    s = sorted(nums)
+    n = len(s)
+    if not n:
+        return None
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def compute_reprice(con, item_id):
+    """Deterministic: base (median of applied comp prices, else current market)
+    times the product of applied percentage adjustments. Returns a full breakdown
+    so the number is always explainable — the engine never invents a value."""
+    it = con.execute("SELECT market_price FROM items WHERE id=?", (item_id,)).fetchone()
+    sigs = [dict(r) for r in con.execute(
+        "SELECT * FROM price_signals WHERE item_id=? AND applied=1", (item_id,))]
+    comp_prices = [s["observed_price"] for s in sigs
+                   if s["kind"] == "comp" and s["observed_price"] is not None]
+    base = median(comp_prices) if comp_prices else (it["market_price"] if it else None)
+    base_src = ("median of %d entered comp price(s)" % len(comp_prices)
+                if comp_prices else "current market price (no comp prices entered)")
+    adjustments = [{"text": s["text"], "kind": s["kind"], "pct": s["adjustment_pct"]}
+                   for s in sigs if s["adjustment_pct"]]
+    final = base
+    if final is not None:
+        for a in adjustments:
+            final *= (1 + a["pct"] / 100.0)
+        final = round(final, 2)
+    return {"base": base, "base_source": base_src, "adjustments": adjustments,
+            "final": final, "comp_prices": comp_prices}
 
 
 def all_items(con):
@@ -152,6 +198,12 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/item/(\d+)/photo", u.path)
         if m:
             return self.add_photo(int(m.group(1)))
+        m = re.fullmatch(r"/api/item/(\d+)/signal", u.path)
+        if m:
+            return self.add_signal(int(m.group(1)))
+        m = re.fullmatch(r"/api/item/(\d+)/reprice", u.path)
+        if m:
+            return self.reprice(int(m.group(1)))
         if u.path == "/api/save":
             return self.git_save()
         return self.send_error(404)
@@ -161,7 +213,54 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/photo/(\d+)", u.path)
         if m:
             return self.remove_photo(int(m.group(1)))
+        m = re.fullmatch(r"/api/signal/(\d+)", u.path)
+        if m:
+            return self.remove_signal(int(m.group(1)))
         return self.send_error(404)
+
+    # ---- price signals + repricing --------------------------------------
+    def add_signal(self, item_id):
+        d = self.read_json()
+        kind = (d.get("kind") or "note").strip()
+        with db() as con:
+            if not con.execute("SELECT 1 FROM items WHERE id=?", (item_id,)).fetchone():
+                return self.send_json({"error": "item not found"}, 404)
+            con.execute(
+                "INSERT INTO price_signals (item_id, kind, text, url, observed_price, "
+                "adjustment_pct, applied) VALUES (?,?,?,?,?,?,?)",
+                (item_id, kind, (d.get("text") or "").strip() or None,
+                 (d.get("url") or "").strip() or None,
+                 num(d.get("observed_price")), num(d.get("adjustment_pct")),
+                 1 if d.get("applied", True) else 0))
+            con.commit()
+            return self.send_json({"item": item_payload(con, item_id)})
+
+    def remove_signal(self, sig_id):
+        with db() as con:
+            row = con.execute("SELECT item_id FROM price_signals WHERE id=?", (sig_id,)).fetchone()
+            if not row:
+                return self.send_json({"error": "not found"}, 404)
+            con.execute("DELETE FROM price_signals WHERE id=?", (sig_id,))
+            con.commit()
+            return self.send_json({"item": item_payload(con, row["item_id"])})
+
+    def reprice(self, item_id):
+        """Preview (apply=false) or commit (apply=true) a recomputed market price."""
+        d = self.read_json()
+        with db() as con:
+            if not con.execute("SELECT 1 FROM items WHERE id=?", (item_id,)).fetchone():
+                return self.send_json({"error": "item not found"}, 404)
+            calc = compute_reprice(con, item_id)
+            if d.get("apply") and calc["final"] is not None:
+                parts = ["Base %.2f (%s)" % (calc["base"], calc["base_source"])]
+                for a in calc["adjustments"]:
+                    parts.append("%+g%% %s" % (a["pct"], a["text"] or a["kind"]))
+                parts.append("= %.2f" % calc["final"])
+                rationale = "  ".join(parts) + "  [%s]" % time.strftime("%Y-%m-%d")
+                con.execute("UPDATE items SET market_price=?, market_rationale=? WHERE id=?",
+                            (calc["final"], rationale, item_id))
+                con.commit()
+            return self.send_json({"calc": calc, "item": item_payload(con, item_id)})
 
     def update_item(self, item_id):
         data = self.read_json()
