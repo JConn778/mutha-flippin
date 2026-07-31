@@ -12,6 +12,7 @@ import mimetypes
 import os
 import re
 import sqlite3
+import subprocess
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -75,6 +76,11 @@ def all_items(con):
             for r in con.execute("SELECT id FROM items ORDER BY CAST(lot AS INTEGER)")]
 
 
+def git(*args):
+    """Run a git command in the project root; never raises."""
+    return subprocess.run(("git",) + args, cwd=ROOT, capture_output=True, text=True)
+
+
 def safe_work_path(rel):
     """Resolve a client-supplied path and confirm it stays inside work/."""
     full = os.path.realpath(os.path.join(ROOT, rel))
@@ -113,6 +119,8 @@ class Handler(BaseHTTPRequestHandler):
                 cats = [r[0] for r in con.execute(
                     "SELECT DISTINCT category FROM items WHERE category IS NOT NULL ORDER BY 1")]
             return self.send_json({"categories": cats})
+        if u.path == "/api/gitstatus":
+            return self.send_json(self.git_status())
         if u.path == "/img":
             rel = parse_qs(u.query).get("path", [""])[0]
             full = safe_work_path(rel)
@@ -144,6 +152,8 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/item/(\d+)/photo", u.path)
         if m:
             return self.add_photo(int(m.group(1)))
+        if u.path == "/api/save":
+            return self.git_save()
         return self.send_error(404)
 
     def do_DELETE(self):
@@ -216,6 +226,38 @@ class Handler(BaseHTTPRequestHandler):
             con.execute("DELETE FROM images WHERE id=?", (photo_id,))
             con.commit()
             return self.send_json({"item": item_payload(con, item_id) if item_id else None})
+
+
+    # ---- git save --------------------------------------------------------
+    def git_status(self):
+        porcelain = git("status", "--porcelain").stdout
+        files = len([l for l in porcelain.splitlines() if l.strip()])
+        try:
+            ahead = int(git("rev-list", "--count", "@{u}..HEAD").stdout.strip() or 0)
+        except ValueError:
+            ahead = 0
+        return {"dirty": files > 0 or ahead > 0, "files": files, "ahead": ahead}
+
+    def git_save(self):
+        data = self.read_json()
+        msg = (data.get("message") or "").strip() or \
+            "Dashboard update " + time.strftime("%Y-%m-%d %H:%M")
+        # Flush the WAL so the committed flip.db file contains the latest edits.
+        with db() as con:
+            con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        git("add", "-u")                      # stage modified tracked files (flip.db, etc.)
+        if not git("status", "--porcelain").stdout.strip():
+            return self.send_json({"ok": True, "nothing": True,
+                                   "message": "Already up to date — nothing to save."})
+        c = git("commit", "-m", msg)
+        if c.returncode != 0:
+            return self.send_json({"ok": False, "error": (c.stderr or c.stdout).strip()}, 500)
+        p = git("push", "origin", "main")
+        if p.returncode != 0:
+            return self.send_json({"ok": False, "committed": True,
+                                   "error": "Committed locally but push failed:\n"
+                                   + (p.stderr or p.stdout).strip()}, 500)
+        return self.send_json({"ok": True, "message": msg, **self.git_status()})
 
 
 def main():
