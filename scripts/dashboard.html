@@ -66,13 +66,25 @@
   .ebody{padding:14px 16px;overflow:auto;flex:1}
   .photos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
   .ph{position:relative;width:84px;height:84px;border-radius:8px;background:var(--panel2) center/cover;
-    border:1px solid var(--line)}
+    border:1px solid var(--line);cursor:zoom-in}
+  .ph:hover{border-color:var(--accent)}
   .ph .x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--bad);
     color:#fff;border:none;font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer}
   .ph .st{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:9px;
     padding:1px 3px;text-align:center;border-radius:0 0 7px 7px}
   .addph{width:84px;height:84px;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;
     color:var(--dim);cursor:pointer;background:var(--panel2)}
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:none;align-items:center;justify-content:center}
+  .lb.on{display:flex}
+  .lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:6px}
+  .lbx{position:absolute;top:14px;right:20px;font-size:24px;background:none;border:none;color:#fff;cursor:pointer;line-height:1}
+  .lbnav{position:absolute;top:50%;transform:translateY(-50%);font-size:38px;line-height:1;
+    background:rgba(0,0,0,.35);color:#fff;border:none;width:54px;height:84px;border-radius:8px;cursor:pointer}
+  .lbnav:hover{background:rgba(255,255,255,.15)}
+  .lbprev{left:14px} .lbnext{right:14px}
+  .lbcap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:13px;
+    text-shadow:0 1px 3px #000}
   label{display:block;font-size:11px;color:var(--dim);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.4px}
   .fld{width:100%}
   textarea{min-height:56px;resize:vertical}
@@ -152,6 +164,14 @@
     <button class="save" onclick="saveItem()">Save changes</button>
   </div>
 </aside>
+
+<div class="lb" id="lb" onclick="if(event.target===this)closeLB()">
+  <button class="lbx" title="Close (Esc)" onclick="closeLB()">✕</button>
+  <button class="lbnav lbprev" title="Previous (←)" onclick="lbStep(-1)">‹</button>
+  <img id="lbimg" alt="">
+  <button class="lbnav lbnext" title="Next (→)" onclick="lbStep(1)">›</button>
+  <div class="lbcap" id="lbcap"></div>
+</div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -240,8 +260,8 @@ function openEditor(id){
   const it=CUR;
   $("#ebody").innerHTML = `
     <div class="photos" id="photos">
-      ${it.images.map(im=>`<div class="ph" style="background-image:url('/img?path=${encodeURIComponent(im.work_path)}')">
-        <button class="x" title="Remove photo" onclick="removePhoto(${im.id})">✕</button>
+      ${it.images.map((im,i)=>`<div class="ph" title="Click to enlarge" style="background-image:url('/img?path=${encodeURIComponent(im.work_path)}')" onclick="openLightbox(${i})">
+        <button class="x" title="Remove photo" onclick="event.stopPropagation();removePhoto(${im.id})">✕</button>
         <span class="st">${im.shot_type||""}</span></div>`).join("")}
       <div class="addph" onclick="document.getElementById('file').click()">+ add<br>photo</div>
       <input type="file" id="file" accept="image/*" multiple hidden onchange="addPhotos(this.files)">
@@ -355,6 +375,21 @@ function esc(s){return (s??"").toString().replace(/&/g,"&amp;").replace(/</g,"&l
 function closeEditor(){$("#scrim").classList.remove("on");$("#editor").classList.remove("on");CUR=null}
 $("#scrim").onclick=closeEditor;
 
+// ---- lightbox: full-size photo review ----
+let LB={imgs:[],i:0};
+function openLightbox(i){
+  if(!CUR||!CUR.images.length) return;
+  LB.imgs=CUR.images; LB.i=i; renderLB(); $("#lb").classList.add("on");
+}
+function renderLB(){
+  const im=LB.imgs[LB.i]; if(!im) return;
+  $("#lbimg").src="/img?path="+encodeURIComponent(im.work_path);
+  $("#lbcap").textContent=`${im.shot_type||"photo"} · ${im.orig_name||""} · ${LB.i+1} / ${LB.imgs.length}`;
+}
+function lbStep(d){ if(!LB.imgs.length) return; LB.i=(LB.i+d+LB.imgs.length)%LB.imgs.length; renderLB(); }
+function closeLB(){ $("#lb").classList.remove("on"); $("#lbimg").src=""; }
+function lbOpen(){ return $("#lb").classList.contains("on"); }
+
 const FIELDS=["category","condition_grade","brand","size","colorway","material","graphic",
   "cost_price","market_price","sell_price","disposition","priority","confidence",
   "off_list","needs_review","est_era","condition_notes","tag_text"];
@@ -414,7 +449,15 @@ async function saveToGitHub(){
 ["q","fcat","fdisp","fpri","freview","sort"].forEach(id=>{
   const el=$("#"+id); el.addEventListener(el.type==="checkbox"?"change":"input",render);
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor()});
+document.addEventListener("keydown",e=>{
+  if(lbOpen()){
+    if(e.key==="Escape") closeLB();
+    else if(e.key==="ArrowLeft") lbStep(-1);
+    else if(e.key==="ArrowRight") lbStep(1);
+    return;
+  }
+  if(e.key==="Escape") closeEditor();
+});
 load();
 </script>
 </body>
