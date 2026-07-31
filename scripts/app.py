@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""mutha-flippin dashboard — a local, zero-dependency inventory viewer/editor.
+
+    python3 scripts/app.py            # then open http://127.0.0.1:8000
+
+Serves an editable web UI over flip.db and the photos in work/. Everything runs
+on localhost only; nothing leaves your machine.
+"""
+import base64
+import json
+import mimetypes
+import os
+import re
+import sqlite3
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB = os.path.join(ROOT, "flip.db")
+WORK = os.path.join(ROOT, "work")
+TRASH = os.path.join(WORK, "_removed")
+DASHBOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
+HOST, PORT = "127.0.0.1", 8000
+
+# Only these item columns may be written via the API (prevents column injection).
+EDITABLE = {
+    "category": str, "brand": str, "size": str, "colorway": str, "material": str,
+    "graphic": str, "tag_text": str, "est_era": str, "condition_notes": str,
+    "condition_grade": str, "confidence": str, "priority": str, "disposition": str,
+    "needs_review": int, "off_list": int,
+    "cost_price": float, "market_price": float, "sell_price": float,
+}
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".gif"}
+
+
+def db():
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON")
+    return con
+
+
+def coerce(col, val):
+    """Cast an incoming value to its column type, treating ''/None as NULL."""
+    if val is None or val == "":
+        return None
+    typ = EDITABLE[col]
+    if typ is int:
+        return int(val)
+    if typ is float:
+        return float(val)
+    return str(val)
+
+
+def item_payload(con, item_id):
+    it = con.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
+    if not it:
+        return None
+    row = dict(it)
+    row["images"] = [
+        dict(r) for r in con.execute(
+            "SELECT id, orig_name, work_path, shot_type, seq FROM images "
+            "WHERE item_id=? ORDER BY COALESCE(seq, 1e9), id", (item_id,))
+    ]
+    row["comps"] = [
+        dict(r) for r in con.execute(
+            "SELECT source, title, sold_price, notes FROM comps WHERE item_id=?", (item_id,))
+    ]
+    return row
+
+
+def all_items(con):
+    return [item_payload(con, r["id"])
+            for r in con.execute("SELECT id FROM items ORDER BY CAST(lot AS INTEGER)")]
+
+
+def safe_work_path(rel):
+    """Resolve a client-supplied path and confirm it stays inside work/."""
+    full = os.path.realpath(os.path.join(ROOT, rel))
+    if os.path.commonpath([full, os.path.realpath(WORK)]) != os.path.realpath(WORK):
+        return None
+    return full
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass  # quiet
+
+    # ---- helpers ---------------------------------------------------------
+    def send_json(self, obj, code=200):
+        body = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_json(self):
+        n = int(self.headers.get("Content-Length", 0))
+        return json.loads(self.rfile.read(n) or b"{}")
+
+    # ---- GET -------------------------------------------------------------
+    def do_GET(self):
+        u = urlparse(self.path)
+        if u.path in ("/", "/index.html"):
+            return self.serve_file(DASHBOARD, "text/html")
+        if u.path == "/api/items":
+            with db() as con:
+                return self.send_json({"items": all_items(con)})
+        if u.path == "/api/meta":
+            with db() as con:
+                cats = [r[0] for r in con.execute(
+                    "SELECT DISTINCT category FROM items WHERE category IS NOT NULL ORDER BY 1")]
+            return self.send_json({"categories": cats})
+        if u.path == "/img":
+            rel = parse_qs(u.query).get("path", [""])[0]
+            full = safe_work_path(rel)
+            if not full or not os.path.isfile(full):
+                return self.send_error(404)
+            mime = mimetypes.guess_type(full)[0] or "application/octet-stream"
+            return self.serve_file(full, mime)
+        return self.send_error(404)
+
+    def serve_file(self, path, mime):
+        try:
+            with open(path, "rb") as fh:
+                data = fh.read()
+        except OSError:
+            return self.send_error(404)
+        self.send_response(200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    # ---- POST / DELETE ---------------------------------------------------
+    def do_POST(self):
+        u = urlparse(self.path)
+        m = re.fullmatch(r"/api/item/(\d+)", u.path)
+        if m:
+            return self.update_item(int(m.group(1)))
+        m = re.fullmatch(r"/api/item/(\d+)/photo", u.path)
+        if m:
+            return self.add_photo(int(m.group(1)))
+        return self.send_error(404)
+
+    def do_DELETE(self):
+        u = urlparse(self.path)
+        m = re.fullmatch(r"/api/photo/(\d+)", u.path)
+        if m:
+            return self.remove_photo(int(m.group(1)))
+        return self.send_error(404)
+
+    def update_item(self, item_id):
+        data = self.read_json()
+        sets, vals = [], []
+        for col, raw in data.items():
+            if col not in EDITABLE:
+                continue
+            sets.append(f"{col}=?")
+            vals.append(coerce(col, raw))
+        if not sets:
+            return self.send_json({"error": "no editable fields"}, 400)
+        vals.append(item_id)
+        with db() as con:
+            cur = con.execute(f"UPDATE items SET {', '.join(sets)} WHERE id=?", vals)
+            if cur.rowcount == 0:
+                return self.send_json({"error": "not found"}, 404)
+            con.commit()
+            return self.send_json({"item": item_payload(con, item_id)})
+
+    def add_photo(self, item_id):
+        data = self.read_json()
+        name = os.path.basename(data.get("filename", "upload"))
+        ext = os.path.splitext(name)[1].lower()
+        if ext not in IMAGE_EXT:
+            return self.send_json({"error": f"unsupported type {ext}"}, 400)
+        b64 = data.get("data_base64", "")
+        if "," in b64:                       # strip a data: URL prefix if present
+            b64 = b64.split(",", 1)[1]
+        try:
+            blob = base64.b64decode(b64)
+        except Exception:
+            return self.send_json({"error": "bad image data"}, 400)
+        os.makedirs(WORK, exist_ok=True)
+        stem = "ADD_%d_%s" % (int(time.time()), re.sub(r"[^\w.-]", "_", name))
+        dest = os.path.join(WORK, stem)
+        with open(dest, "wb") as fh:
+            fh.write(blob)
+        rel = os.path.join("work", stem)
+        with db() as con:
+            con.execute(
+                "INSERT INTO images (orig_name, work_path, item_id, shot_type) "
+                "VALUES (?,?,?,?)",
+                (stem, rel, item_id, data.get("shot_type") or "detail"))
+            con.commit()
+            return self.send_json({"item": item_payload(con, item_id)})
+
+    def remove_photo(self, photo_id):
+        with db() as con:
+            row = con.execute("SELECT work_path, item_id FROM images WHERE id=?",
+                              (photo_id,)).fetchone()
+            if not row:
+                return self.send_json({"error": "not found"}, 404)
+            item_id = row["item_id"]
+            # Move the file to work/_removed rather than hard-deleting it.
+            full = safe_work_path(row["work_path"])
+            if full and os.path.isfile(full):
+                os.makedirs(TRASH, exist_ok=True)
+                try:
+                    os.replace(full, os.path.join(TRASH, os.path.basename(full)))
+                except OSError:
+                    pass
+            con.execute("DELETE FROM images WHERE id=?", (photo_id,))
+            con.commit()
+            return self.send_json({"item": item_payload(con, item_id) if item_id else None})
+
+
+def main():
+    if not os.path.exists(DB):
+        raise SystemExit("flip.db not found — run from the project with the DB present.")
+    srv = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"mutha-flippin dashboard → http://{HOST}:{PORT}  (Ctrl-C to stop)")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print("\nstopped.")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,6 +5,20 @@ identified from its overhead + tag photos, recorded with brand / size / material
 condition, priced against observed resale data, and tracked through disposition
 (flip / kept / returned).
 
+## Dashboard
+
+A local, zero-dependency web app to view and edit everything:
+
+```
+python3 scripts/app.py        # then open http://127.0.0.1:8000
+```
+
+Grid of every piece with its photo, filters (category / status / priority / search),
+and live totals. Click any card to edit: category, brand, size, colourway, material,
+graphic, condition grade (Mint / Near Mint / Signs of Wear / Significant Wear), all
+three prices (paid / market / list), status (flip / kept / returned), and to add or
+remove photos. Edits write straight to `flip.db`. Runs on localhost only.
+
 ## What's tracked here
 
 | Path | What it is |
