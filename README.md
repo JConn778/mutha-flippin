@@ -55,6 +55,45 @@ content. `work/` is regenerable from `inbox/` via `scripts/ingest.py`.
 - Views: `v_listing` (item + photos), `v_pricing` (resale ranges), `v_margin`
   (resale minus cost).
 
+## eBay bulk listing export
+
+eBay is the only platform of the common resale sites with a genuine, official
+bulk-upload path for individual sellers (Seller Hub > Reports > Bulk Listing,
+CSV/Excel). Poshmark, Mercari, Depop, and Facebook Marketplace don't offer a
+public self-serve bulk API — "bulk upload" tools for those are third-party paid
+crosslisters, some using browser automation against your own logged-in session,
+which risks the account's standing on that platform. That risk is yours to take
+on knowingly, not something to build silently.
+
+For eBay, two scripts:
+
+```
+python3 scripts/ebay_export.py
+```
+
+Builds `ebay_staging.csv` — one row per `disposition='flip'` item with a
+generated title (<=80 chars, front-loaded with brand + searchable keywords),
+an HTML description built from recorded fields (material, graphic, verbatim
+tag text, condition), price (`sell_price` if set, else `market_price`), and a
+condition mapped to eBay's post-Feb-2025 pre-owned tiers (Excellent / Good /
+Fair). Items with no price set, or flagged `needs_review`, are called out
+rather than silently included.
+
+eBay's actual bulk-upload template is **category-specific** — its columns
+change per category and can only come from Seller Hub itself (Reports >
+Upload > Get template > pick your category). So:
+
+```
+python3 scripts/ebay_map.py path/to/your_downloaded_template.csv
+```
+
+reads *your* real template, matches its columns by name (Title, Description,
+Custom label / SKU, StartPrice, C:Brand, C:Size, C:Color, C:Material,
+Condition), and writes `ebay_upload_ready.csv` next to it — filling only what
+it can verify, leaving Category, PicURL, Format, and Duration for you, since
+those require choices only you can make (or, for PicURL, a hosted image URL —
+local file paths don't satisfy eBay's bulk-upload photo field).
+
 ## Cost basis
 
 Flat Goodwill category pricing, net of a 20% checkout coupon:
