@@ -282,6 +282,7 @@ function openEditor(id){
       <div><label>Market $</label><input class="fld" id="f_market_price" type="number" step="0.01" value="${it.market_price??""}"></div>
       <div><label>List/Sell $</label><input class="fld" id="f_sell_price" type="number" step="0.01" value="${it.sell_price??""}"></div>
     </div>
+    ${it.cost_rationale?`<div class="rationale">${esc(it.cost_rationale)}</div>`:""}
     <div class="three">
       <div><label>Status</label><select class="fld" id="f_disposition">${opt(["flip","kept","returned"],it.disposition||"flip")}</select></div>
       <div><label>Priority</label><select class="fld" id="f_priority">${opt(["high","normal","low"],it.priority||"normal")}</select></div>
