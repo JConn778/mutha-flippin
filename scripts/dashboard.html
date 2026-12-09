@@ -178,6 +178,9 @@ const $ = s => document.querySelector(s);
 let ITEMS = [], CUR = null;
 const CATS = ["t-shirt","button-up","polo","hoodie","crewneck","jacket","hat","shorts"];
 const GRADES = ["Mint","Near Mint","Signs of Wear","Significant Wear"];
+// Photo URLs go through one helper so the static showcase (lantern/) can swap in
+// placeholder illustrations; locally this is the app's /img endpoint.
+const imgSrc = window.FLIP_IMG_SRC || (p => "/img?path="+encodeURIComponent(p));
 const money = v => v==null||v===""?"—":"$"+Number(v).toFixed(2);
 
 async function load(){
@@ -235,7 +238,7 @@ function card(it){
   const c = cover(it);
   const dsp = it.disposition||"flip";
   return `<div class="card" onclick="openEditor(${it.id})">
-    <div class="thumb">${c?`<img loading="lazy" src="/img?path=${encodeURIComponent(c)}" alt="">`:'<div class="noimg">no photo</div>'}
+    <div class="thumb">${c?`<img loading="lazy" src="${imgSrc(c)}" alt="">`:'<div class="noimg">no photo</div>'}
       <span class="lot">${it.lot}</span></div>
     <div class="cardbody">
       <div class="b">${it.brand||'<span class="dim">(no brand)</span>'}</div>
@@ -260,7 +263,7 @@ function openEditor(id){
   const it=CUR;
   $("#ebody").innerHTML = `
     <div class="photos" id="photos">
-      ${it.images.map((im,i)=>`<div class="ph" title="Click to enlarge" style="background-image:url('/img?path=${encodeURIComponent(im.work_path)}')" onclick="openLightbox(${i})">
+      ${it.images.map((im,i)=>`<div class="ph" title="Click to enlarge" style="background-image:url('${imgSrc(im.work_path)}')" onclick="openLightbox(${i})">
         <button class="x" title="Remove photo" onclick="event.stopPropagation();removePhoto(${im.id})">✕</button>
         <span class="st">${im.shot_type||""}</span></div>`).join("")}
       <div class="addph" onclick="document.getElementById('file').click()">+ add<br>photo</div>
@@ -397,7 +400,7 @@ function openLightbox(i){
 }
 function renderLB(){
   const im=LB.imgs[LB.i]; if(!im) return;
-  $("#lbimg").src="/img?path="+encodeURIComponent(im.work_path);
+  $("#lbimg").src=imgSrc(im.work_path);
   $("#lbcap").textContent=`${im.shot_type||"photo"} · ${im.orig_name||""} · ${LB.i+1} / ${LB.imgs.length}`;
 }
 function lbStep(d){ if(!LB.imgs.length) return; LB.i=(LB.i+d+LB.imgs.length)%LB.imgs.length; renderLB(); }

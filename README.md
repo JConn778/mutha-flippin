@@ -104,3 +104,28 @@ polo/button-up $7.19 · tee $3.19 · hoodie/crewneck/jacket $7.99 · shorts $3.9
 Resale figures are mostly **asking-price** observations (eBay's sold filter isn't
 web-accessible), so treat them as ceilings. Only a few items have confirmed sold
 comps. Verify against eBay's Sold filter before pricing for real.
+
+## Lantern Bay showcase (`lantern/`)
+
+A public, read-only copy of the dashboard lives in `lantern/` and is published at
+`/projects/mutha-flippin/` on Lantern Bay. It is generated from this repo, so it
+never needs separate upkeep:
+
+```
+bash lantern/build.sh
+```
+
+- `lantern/export.py`: `flip.db` to `lantern/site/data.json`, built with `app.py`'s
+  own payload code. Photos become category drawings and location hints are
+  redacted.
+- `lantern/make_dashboard.py`: `scripts/dashboard.html` to `lantern/site/dashboard.html`,
+  plus a browser-side stand-in for the API (`static-api.js`). Visitors' edits stay
+  in their own browser.
+- `lantern/make_kit.py`: the scripts, plus a schema dumped from `flip.db`, into
+  the downloadable kit.
+
+Commit the output along with your change. `.github/workflows/lantern.yml` tells
+Lantern Bay to redeploy when `lantern/`, `flip.db` or `scripts/` change on `main`.
+That needs the `LANTERN_DISPATCH_TOKEN` secret and is skipped quietly without it.
+If you change `compute_reprice()` in `app.py`, change the matching function in
+`lantern/site/static-api.js` too.

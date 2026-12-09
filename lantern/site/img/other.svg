@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="garment illustration">
+<rect width="200" height="200" fill="#241811"/>
+<g transform="translate(0 -4)"><path d="M100 50 L100 38 Q100 26 112 30" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 50 L36 112 L164 112 Z" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 130 L140 130 L140 170 L60 170 Z" fill="#f6ecd6" stroke="#e0ac3f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="100" y="192" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" letter-spacing="2" fill="#b9a88a">GARMENT</text>
+</svg>

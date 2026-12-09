@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutha-Flippin · Lantern Bay</title>
+<meta name="description" content="A thrift haul cataloged from tag photos, priced against cited resale comps, and exported to eBay.">
+<link rel="stylesheet" href="lantern.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">&larr; Lantern Bay</a>
+  <h1>Mutha-Flippin</h1>
+  <p class="lede">One thrift haul photographed piece by piece. Claude read every tag,
+    priced each piece against resale comps it cited, and the result went into a small
+    dashboard and an eBay export. Look through the real inventory, or build the same
+    thing for your own haul.</p>
+
+  <div class="stats" id="stats" aria-live="polite">
+    <div class="stat"><b data-k="pieces">&nbsp;</b><span>pieces cataloged</span></div>
+    <div class="stat"><b data-k="flip">&nbsp;</b><span>headed for resale</span></div>
+    <div class="stat"><b data-k="paid_flip">&nbsp;</b><span>paid for those</span></div>
+    <div class="stat"><b data-k="market_flip">&nbsp;</b><span>market value</span></div>
+    <div class="stat"><b data-k="comps">&nbsp;</b><span>comps on record</span></div>
+  </div>
+
+  <div class="doors">
+    <a class="door" href="dashboard.html">
+      <span class="kicker">Try it</span>
+      <b>Open the dashboard</b>
+      <p>Every piece with its brand, size, condition, prices and the comps behind each
+        price. Filter, sort, open any piece. Press Edit to try repricing. Your changes
+        stay in your browser.</p>
+      <span class="go">Open dashboard &rarr;</span>
+    </a>
+    <a class="door" href="build.html">
+      <span class="kicker">Make your own</span>
+      <b>Build one for your haul</b>
+      <p>The pipeline step by step: photos, tag reading, comps, repricing, eBay CSV.
+        Includes a download of the scripts and the prompts to use with Claude.</p>
+      <span class="go">See how &rarr;</span>
+    </a>
+  </div>
+
+  <section id="example" hidden>
+    <h2>How a price gets made</h2>
+    <p class="sub">Repricing works from evidence. Each comp has a price and a link, each
+      adjustment has a % someone chose and justified, and the dashboard only does the
+      arithmetic. This is a real piece from the inventory.</p>
+    <div class="worked" id="worked"></div>
+  </section>
+
+  <p class="note">The inventory data comes from the project's database and updates
+    with it. The haul photos aren't published, so drawings stand in for them.
+    <span id="updated"></span></p>
+</main>
+<script>
+(function(){
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const money = v => v == null ? "—" : "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const whole = v => "$" + Math.round(v).toLocaleString("en-US");
+  fetch("data.json").then(r => r.json()).then(({summary: s, items}) => {
+    const fmt = {paid_flip: whole, market_flip: whole};
+    document.querySelectorAll("#stats [data-k]").forEach(el => {
+      const k = el.dataset.k; el.textContent = (fmt[k] || String)(s[k]);
+    });
+    if (s.data_updated) document.getElementById("updated").textContent = "Data last changed " + s.data_updated + ".";
+
+    // Worked example: a piece whose current market price is exactly what its
+    // evidence computes to (comp median x % adjustments), preferring the one with
+    // the most evidence. Same arithmetic as the dashboard's Recompute.
+    const calc = it => {
+      const a = it.signals.filter(x => x.applied);
+      const comps = a.filter(x => x.kind === "comp" && x.observed_price != null);
+      const adj = a.filter(x => x.adjustment_pct);
+      if (!comps.length || !adj.length) return null;
+      const sorted = comps.map(c => c.observed_price).sort((x, y) => x - y), n = sorted.length;
+      const base = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+      let fin = base; adj.forEach(x => fin *= 1 + x.adjustment_pct / 100); fin = Math.round(fin * 100) / 100;
+      if (it.market_price == null || Math.abs(fin - it.market_price) > 0.005) return null;
+      return {it, a, comps, adj, n, base, fin};
+    };
+    const pick = items.map(calc).filter(Boolean).sort((x, y) => y.a.length - x.a.length)[0];
+    if (!pick) return;
+    const {it, a, comps, adj, n, base, fin} = pick;
+    const link = u => u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">source</a>` : "";
+    const trim = t => { t = String(t || ""); return t.length > 180 ? t.slice(0, 177) + "…" : t; };
+    document.getElementById("worked").innerHTML = `
+      <div class="wk-head"><img src="img/${esc(it.category)}.svg" alt="" width="64" height="64">
+        <div><b>${esc(it.brand || "Unbranded")} ${esc(it.category)}</b>
+        <span>Lot ${esc(it.lot)} · size ${esc(it.size || "?")} · ${esc(it.condition_grade || "ungraded")} · paid ${money(it.cost_price)}</span></div></div>
+      <ol class="wk-steps">
+        ${comps.map(c => `<li><span class="tag">comp</span><span class="amt">${money(c.observed_price)}</span><span class="why">${esc(trim(c.text))}${link(c.url)}</span></li>`).join("")}
+        <li class="sum"><span class="tag">base</span><span class="amt">${money(base)}</span><span class="why">${n > 1 ? "median of " + n + " comp prices" : "the one comp price"}</span></li>
+        ${adj.map(x => `<li><span class="tag">${esc(x.kind)}</span><span class="amt">${x.adjustment_pct > 0 ? "+" : ""}${x.adjustment_pct}%</span><span class="why">${esc(trim(x.text))}${link(x.url)}</span></li>`).join("")}
+        <li class="sum total"><span class="tag">market</span><span class="amt">${money(fin)}</span><span class="why">${money(base)}${adj.map(x => " × " + (1 + x.adjustment_pct / 100).toFixed(2)).join("")} = ${money(fin)}, the current market price</span></li>
+      </ol>
+      <p class="wk-foot">${(k => k === 1 ? "1 more note on this piece adds" : k + " more notes on this piece add")(a.length - comps.length - adj.length)} context without changing the number. <a href="dashboard.html">Open it in the dashboard</a> (lot ${esc(it.lot)}).</p>`;
+    document.getElementById("example").hidden = false;
+  }).catch(() => {
+    document.getElementById("stats").hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

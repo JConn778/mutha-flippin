@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="crewneck illustration">
+<rect width="200" height="200" fill="#241811"/>
+<g transform="translate(0 -4)"><path d="M62 42 L86 32 Q100 44 114 32 L138 42 L170 148 L149 155 L138 96 L138 172 L62 172 L62 96 L51 155 L30 148 Z" fill="#f6ecd6" stroke="#e0ac3f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 34 Q100 52 116 34" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 32 Q100 58 120 32" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 162 L138 162 M36 140 L54 146 M146 146 L164 140" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="100" y="192" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" letter-spacing="2" fill="#b9a88a">CREWNECK</text>
+</svg>
