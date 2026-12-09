@@ -861,6 +861,24 @@
      "observed_price": null,
      "text": "CAVEATS: confirm the tag is truly Fairway & Greene (not a generic 'F&G Tech') and the logo is authentic Myopia. All figures are ASKING prices - verify eBay Sold before pricing firm.",
      "url": null
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 13,
+     "kind": "note",
+     "observed_price": null,
+     "text": "VERIFIED 2026-12-09 (Poshmark listing JSON): Fairway & Greene 'USA MINI STRIPE JERSEY POLO', red, size L, no club logo mentioned; listed 2021-11-26, SOLD 2021-12-24 (sold_out, qty_sold 1). Last listed price $21 (orig. retail $98); actual sale price not shown (Poshmark hides accepted offers), and the reported $7.67 sale figure does NOT appear on the page. Not a club-logo comp and price hidden, so not used as a comp. Confirms F&G makes a red mini-stripe polo but does not confirm 'F&G TECH' collar printing.",
+     "url": "https://poshmark.com/listing/USA-MINI-STRIPE-JERSEY-POLO-61a1435b67bd919b25e43c70"
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 14,
+     "kind": "note",
+     "observed_price": null,
+     "text": "UNVERIFIED 2026-12-09: eBay returned 403 to every fetch, so these leads are still unchecked: B. Draddy Myopia XL 206230501160 (reportedly Best Offer on $49.99 list), Peter Millar Myopia 396271149121 (reportedly ended $14.99 2025-07-07, sold or unsold unknown), F&G Myopia pink L 226312519657, F&G Tech stripe M 396605270793 ($22 asking). No verified SOLD club-logo comps yet, so the price is left to the owner. market_price 50.00 (set by hand 2026-09-09) has no evidence behind it.",
+     "url": null
     }
    ],
    "size": "XL",
@@ -2727,7 +2745,7 @@
    "t-shirt"
   ],
   "comps": 60,
-  "data_updated": "2026-09-10",
+  "data_updated": "2026-12-09",
   "est_profit_flip": 850.16,
   "flip": 50,
   "kept": 1,
@@ -2736,6 +2754,6 @@
   "photos": 184,
   "pieces": 59,
   "returned": 8,
-  "signals": 12
+  "signals": 14
  }
 }
