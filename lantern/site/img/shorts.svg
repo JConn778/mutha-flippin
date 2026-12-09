@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="shorts illustration">
+<rect width="200" height="200" fill="#241811"/>
+<g transform="translate(0 -4)"><path d="M58 54 L142 54 L156 156 L110 160 L100 96 L90 160 L44 156 Z" fill="#f6ecd6" stroke="#e0ac3f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 70 L142 70" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 54 L100 96" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 82 Q78 92 82 80 M134 82 Q122 92 118 80" fill="none" stroke="#e0ac3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="100" y="192" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" letter-spacing="2" fill="#b9a88a">SHORTS</text>
+</svg>

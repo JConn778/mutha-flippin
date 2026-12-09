@@ -1,0 +1,2741 @@
+{
+ "items": [
+  {
+   "brand": null,
+   "category": "t-shirt",
+   "colorway": "tan / khaki",
+   "comps": [
+    {
+     "notes": "Applied ~$10-20. No brand tag.",
+     "sold_price": 14.0,
+     "source": "category range (nat-park graphic tee)",
+     "title": "Zion National Park tee XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "no brand tag photographed; brand and fiber content unknown",
+   "confidence": "medium",
+   "cost_price": 3.46,
+   "cost_rationale": "Shelf $3.99 x 20% coupon = $3.19, x 8.45% local sales tax = $3.46",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "Zion National Park vertical box print - Court of the Patriarchs, Utah Wilderness, red compass rose, boot-print icons",
+   "id": 1,
+   "images": [
+    {
+     "id": -1,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/t-shirt.svg"
+    }
+   ],
+   "lot": "001",
+   "market_price": 14.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 1,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "Goodwill price tag: Men T-shirts, $4.99, 15 Jul, VR, size XL marked"
+  },
+  {
+   "brand": "American Eagle",
+   "category": "t-shirt",
+   "colorway": "navy",
+   "comps": [
+    {
+     "notes": "Applied ~$8-18. No tag shot; size unknown.",
+     "sold_price": 12.0,
+     "source": "category range (AE tee)",
+     "title": "American Eagle navy tee"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "single photo only - no tag shot, so size and material unknown; could be a polo, collar detail inconclusive",
+   "confidence": "medium",
+   "cost_price": 3.46,
+   "cost_rationale": "Shelf $3.99 x 20% coupon = $3.19, x 8.45% local sales tax = $3.46",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": null,
+   "graphic": "AMERICAN EAGLE in tonal vertical lettering on chest, white and blue stripe trim at collar and cuffs",
+   "id": 2,
+   "images": [
+    {
+     "id": -2,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/t-shirt.svg"
+    }
+   ],
+   "lot": "002",
+   "market_price": 12.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 1,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": null,
+   "tag_text": null
+  },
+  {
+   "brand": "Colosseum",
+   "category": "hoodie",
+   "colorway": "green",
+   "comps": [
+    {
+     "notes": "Colosseum college hoodies used $18-35.",
+     "sold_price": 25.0,
+     "source": "ebay (searched; college category)",
+     "title": "Colosseum Oregon Ducks hoodie"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "lightweight hooded long-sleeve rather than a fleece hoodie",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "Oregon Ducks mascot head on chest, OREGON down the sleeve",
+   "id": 3,
+   "images": [
+    {
+     "id": -3,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "003",
+   "market_price": 25.0,
+   "market_rationale": null,
+   "material": "60% cotton / 40% polyester",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "COLOSSEUM MENS / L / 60% COTTON 40% POLYESTER / MADE IN CHINA / RN#114166"
+  },
+  {
+   "brand": "Under Armour",
+   "category": "crewneck",
+   "colorway": "black",
+   "comps": [
+    {
+     "notes": "Applied range ~$18-32. Not individually comped.",
+     "sold_price": 25.0,
+     "source": "category range (UA + licensed college)",
+     "title": "Under Armour Utah crewneck S"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "fiber content not shown on tag",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "UTAH in red block letters on chest, Utah Utes logo at neck, waffle-knit side panels and cuffs",
+   "id": 4,
+   "images": [
+    {
+     "id": -4,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/crewneck.svg"
+    }
+   ],
+   "lot": "004",
+   "market_price": 25.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "S",
+   "tag_text": "Under Armour logo / S/P/CH / MADE IN VIETNAM - FABRIQUE AU VIETNAM - HECHO EN VIETNAM"
+  },
+  {
+   "brand": "Tommy Bahama",
+   "category": "t-shirt",
+   "colorway": "sage green",
+   "comps": [
+    {
+     "notes": "Used marlin tees ~$14-30; one sold ~$14. Realistic ~$15-28.",
+     "sold_price": 20.0,
+     "source": "ebay/mercari (asking + few sold)",
+     "title": "Tommy Bahama LS marlin pocket tee"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "long-sleeve slub-knit with chest pocket",
+   "confidence": "high",
+   "cost_price": 3.46,
+   "cost_rationale": "Shelf $3.99 x 20% coupon = $3.19, x 8.45% local sales tax = $3.46",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "embroidered tonal marlin logo on chest pocket, floral-print interior neck taping",
+   "id": 5,
+   "images": [
+    {
+     "id": -5,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/t-shirt.svg"
+    }
+   ],
+   "lot": "005",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "Tommy Bahama / L/G / 100% COTTON / MADE IN PERU - Fabrique au Perou"
+  },
+  {
+   "brand": null,
+   "category": "crewneck",
+   "colorway": "heather grey",
+   "comps": [
+    {
+     "notes": "Applied ~$12-20; no brand caps value. Identify crest to improve.",
+     "sold_price": 15.0,
+     "source": "category range (no-brand college)",
+     "title": "Utah crewneck, brand illegible L"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Crest re-examined closely -- legible text found (see tag_text) but does not match any verifiable resale-relevant brand in search. Likely an obscure or defunct private-label college supplier. No RN number visible to look up definitively. Still needs owner confirmation or a sharper photo to fully identify.",
+   "confidence": "medium",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "UTAH arched in red twill applique with U and drum-and-feather logo",
+   "id": 6,
+   "images": [
+    {
+     "id": -6,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/crewneck.svg"
+    }
+   ],
+   "lot": "006",
+   "market_price": 15.0,
+   "market_rationale": null,
+   "material": "75% cotton / 25% polyester",
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "circular crest logo, re-examined and now partially legible: reads \"CAMPUS BLVD\" arched at top, \"C/D\" monogram in center medallion, \"Exclusive Crest\" along the bottom arch. Printed (not woven) directly below: L / 75% Cotton 25% Poly / Made in China."
+  },
+  {
+   "brand": "Champion",
+   "category": "hoodie",
+   "colorway": "black with red and white striped sleeve panels",
+   "comps": [
+    {
+     "notes": "CRITICAL: the $100-125 comps are for Champion REVERSE WEAVE vintage - this is NOT that. Lot 007 is modern Authentic Athleticwear (Pakistan). Realistic used range ~$18-30. Was over-flagged partly on the retracted deadstock claim.",
+     "sold_price": 25.0,
+     "source": "ebay/poshmark (mostly asking, few sold)",
+     "title": "Champion Authentic Athleticwear college hoodie, used"
+    }
+   ],
+   "condition_grade": "Mint",
+   "condition_notes": "Champion hangtag and a retail tag are still attached. Deadstock. Never been worn.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "UNIVERSITY OF UTAH embroidered in red block letters, Champion C logo on sleeve, red block UU applique, black-lined hood with red interior",
+   "id": 7,
+   "images": [
+    {
+     "id": -7,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "007",
+   "market_price": 38.5,
+   "market_rationale": "Base 35.00 (median of 1 entered comp price(s))  +10% Design discontinued at Utah Redzone/UofU bookstore per owner \u2014 modest scarcity. ESTIMATE, tune.  = 38.50  [2026-07-31]",
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 6,
+     "kind": "detail",
+     "observed_price": null,
+     "text": "deadstock. never worn brand new. no longer sold on Utah Redzone (University of Utah bookstore) so likelihood of finding the piece deadstock is rare.",
+     "url": null
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 7,
+     "kind": "comp",
+     "observed_price": 35.0,
+     "text": "NWT/deadstock modern Champion college hoodie, e.g. Drexel NWT $34.98; NWT range $20-35. STILL the modern Authentic Athleticwear line, NOT vintage reverse weave.",
+     "url": "https://www.ebay.com/b/Champion-University-Hoodies-for-Men/155183/bn_107850209"
+    },
+    {
+     "adjustment_pct": 10.0,
+     "applied": 1,
+     "id": 8,
+     "kind": "demand",
+     "observed_price": null,
+     "text": "Design discontinued at Utah Redzone/UofU bookstore per owner \u2014 modest scarcity. ESTIMATE, tune.",
+     "url": null
+    }
+   ],
+   "size": "L",
+   "tag_text": "Champion AUTHENTIC ATHLETICWEAR / L / CA L/G  MEX G  ASIA XL / MADE IN PAKISTAN - FABRIQUE AU PAKISTAN - HECHO EN PAKISTAN / champion.com"
+  },
+  {
+   "brand": null,
+   "category": "t-shirt",
+   "colorway": "black / faded black",
+   "comps": [
+    {
+     "notes": "Applied ~$10-20. Dated 2007 event graphic has mild collector appeal.",
+     "sold_price": 15.0,
+     "source": "category range (regional race tee)",
+     "title": "SLC Marathon 2007 tee"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "no tag photographed - brand, size and material unknown. Print dated exactly by the back graphic. Fabric reads as faded/softened black.",
+   "confidence": "medium",
+   "cost_price": 3.46,
+   "cost_rationale": "Shelf $3.99 x 20% coupon = $3.19, x 8.45% local sales tax = $3.46",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "2007",
+   "graphic": "Front: SALT LAKE CITY MARATHON crest with sun and runners, Half Marathon, Bike Tour & 5K. Back: full course map of Salt Lake City with mile markers, SATURDAY, APRIL 21, 2007, devine logo",
+   "id": 8,
+   "images": [
+    {
+     "id": -8,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/t-shirt.svg"
+    }
+   ],
+   "lot": "008",
+   "market_price": 15.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": null,
+   "tag_text": null
+  },
+  {
+   "brand": "Stadium Athletics",
+   "category": "hoodie",
+   "colorway": "red with black-lined hood",
+   "comps": [
+    {
+     "notes": "Applied ~$15-28.",
+     "sold_price": 22.0,
+     "source": "category range (licensed college hoodie)",
+     "title": "Stadium Athletics Utah hoodie XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "red fleece interior, black jersey-lined hood. Fiber content not shown on tag.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "UTAH in black and white block applique with U and drum-and-feather logo on chest, UTES embroidered on sleeve, front kangaroo pocket",
+   "id": 9,
+   "images": [
+    {
+     "id": -9,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "009",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "STADIUM ATHLETICS / XL / MADE IN CHINA"
+  },
+  {
+   "brand": "Moto Tonix",
+   "category": "polo",
+   "colorway": "black with white and grey collar trim",
+   "comps": [
+    {
+     "notes": "Applied ~$8-16. School-specific crest narrows buyers. Cost $7.99.",
+     "sold_price": 12.0,
+     "source": "category range (obscure school polo)",
+     "title": "Moto Tonix Highland polo L"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "textured pique knit, two-button placket, striped collar and cuff trim. School-specific crest may narrow the buyer pool.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "HIGHLAND arched over a circular basketball crest with a ram/highlander head, embroidered in cream on left chest",
+   "id": 10,
+   "images": [
+    {
+     "id": -10,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "010",
+   "market_price": 12.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "MOTO TONIX (registered) woven label. Goodwill price tag: Men Short Slv Shirt, $7.99, 02 Jul, GP, size L marked"
+  },
+  {
+   "brand": "Champion",
+   "category": "hoodie",
+   "colorway": "maroon with grey hood lining",
+   "comps": [
+    {
+     "notes": "Same modern Authentic Athleticwear line as lot 007 (China) - NOT reverse weave. Realistic ~$18-30. Not independently comped.",
+     "sold_price": 25.0,
+     "source": "inferred from 007 line (not separately searched)",
+     "title": "Champion Authentic Montana hoodie"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "grey waffle-knit hood lining, some colour fade consistent with wear",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "MONTANA in outlined block letters over GRIZZLIES with a bear-paw logo, embroidered Champion C on sleeve, front kangaroo pocket",
+   "id": 11,
+   "images": [
+    {
+     "id": -11,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "011",
+   "market_price": 25.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "Champion AUTHENTIC ATHLETICWEAR / L / CA L/G  MEX G  ASIA XL / MADE IN CHINA - FABRIQUE EN CHINE - HECHO EN CHINA / champion.com"
+  },
+  {
+   "brand": "Salty Crew",
+   "category": "crewneck",
+   "colorway": "slate blue with multicolour vertical stripes (yellow, red, olive, white)",
+   "comps": [
+    {
+     "notes": "Current-retail brand ($25-90 new); resale data thin. Striped knit sweater realistic used ~$20-40. Desirable pattern helps.",
+     "sold_price": 30.0,
+     "source": "zappos/6pm retail + thin resale",
+     "title": "Salty Crew striped knit sweater"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "heavier striped knit sweater; desirable surf brand and the stripe pattern is on-trend",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "all-over vertical multicolour stripe knit with solid slate-blue ribbed side panels, collar and cuffs, small woven logo tab at chest",
+   "id": 12,
+   "images": [
+    {
+     "id": -12,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/crewneck.svg"
+    }
+   ],
+   "lot": "012",
+   "market_price": 30.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "SALTY CREW / XL / MADE IN INDIA - FABRIQUE EN INDE. Goodwill price tag: Men Sweatshirts, $8.99"
+  },
+  {
+   "brand": "Black Diamond",
+   "category": "crewneck",
+   "colorway": "black",
+   "comps": [
+    {
+     "notes": "NWT ref $65; used listings $20-140 wide. Realistic used ~$20-40. Outdoor/climbing brand travels well.",
+     "sold_price": 30.0,
+     "source": "poshmark/geartrade (asking, NWT ref)",
+     "title": "Black Diamond crewneck sweatshirt"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "fleece-backed crewneck. Salt Lake City climbing brand, travels well with outdoor buyers.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "BLACK DIAMOND wordmark with diamond logo embroidered in grey on left chest",
+   "id": 13,
+   "images": [
+    {
+     "id": -13,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/crewneck.svg"
+    }
+   ],
+   "lot": "013",
+   "market_price": 30.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "Black Diamond logo tag / XL/TG / MADE IN (partially obscured). Goodwill price tag attached but not legible in frame"
+  },
+  {
+   "brand": "Colosseum",
+   "category": "hoodie",
+   "colorway": "purple with gold hood lining",
+   "comps": [
+    {
+     "notes": "Colosseum college hoodies used $18-35.",
+     "sold_price": 25.0,
+     "source": "ebay (searched; college category)",
+     "title": "Colosseum LSU Tigers hoodie"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Goodwill tag still attached at collar, price not legible in these frames",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "LSU TIGERS in gold and white block lettering inside a striped box on chest, gold-lined hood, front kangaroo pocket",
+   "id": 14,
+   "images": [
+    {
+     "id": -14,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "014",
+   "market_price": 25.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "COLOSSEUM MENS / XL / MADE IN CHINA"
+  },
+  {
+   "brand": "Madewell",
+   "category": "crewneck",
+   "colorway": "ivory / cream with pink, ochre and blue horizontal stripe block",
+   "comps": [
+    {
+     "notes": "Used $13-30; retail ~$85.",
+     "sold_price": 22.0,
+     "source": "mercari/poshmark (searched)",
+     "title": "Madewell colorblock pullover S"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "french-terry interior. Country of origin not captured; two shots of the same tag.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "wide colourblock chest stripe - dusty pink, mustard ochre and teal blue bands across the chest",
+   "id": 15,
+   "images": [
+    {
+     "id": -15,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/crewneck.svg"
+    }
+   ],
+   "lot": "015",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "S",
+   "tag_text": "Madewell / S / MADE IN (cut off in frame)"
+  },
+  {
+   "brand": "Bugle Boy",
+   "category": "polo",
+   "colorway": "navy and cream vertical pinstripe with solid navy collar and cuffs",
+   "comps": [
+    {
+     "notes": "Asking $12-27; observed sold examples $4-21. Nostalgia brand but common. Realistic ~$12-25.",
+     "sold_price": 18.0,
+     "source": "ebay/mercari (mostly asking, few sold)",
+     "title": "Vintage Bugle Boy striped polo, Taiwan"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Bugle Boy is a nostalgia brand with an active vintage market. Era is an inference, not stated on the tag - verify before listing it as vintage.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "late 1980s - early 1990s (INFERRED from Made in Taiwan origin and label style; no date on tag)",
+   "graphic": "all-over fine vertical stripe pique knit, contrast solid navy ribbed collar, cuffs and placket, small red logo detail at shoulder",
+   "id": 16,
+   "images": [
+    {
+     "id": -16,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "016",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": "65% polyester / 35% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "BUGLE BOY Original (TM) / 65% POLYESTER 35% COTTON / MADE IN TAIWAN / XL"
+  },
+  {
+   "brand": "Gary Player",
+   "category": "polo",
+   "colorway": "beige / tan heathered with olive collar",
+   "comps": [
+    {
+     "notes": "Applied ~$10-22. Size not captured.",
+     "sold_price": 15.0,
+     "source": "category range (golf polo)",
+     "title": "Gary Player polo"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "size not visible in any of the three photos - the size tag was not captured. Golf brand.",
+   "confidence": "medium",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "all-over textured broken-stripe knit, three-button placket, contrast olive ribbed collar and cuffs",
+   "id": 17,
+   "images": [
+    {
+     "id": -17,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "017",
+   "market_price": 15.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": null,
+   "tag_text": "Gary Player (gold on black woven label) / 100% COTTON / MADE IN INDIA / RN77219"
+  },
+  {
+   "brand": "F&G Tech",
+   "category": "polo",
+   "colorway": "red with white pinstripes",
+   "comps": [
+    {
+     "notes": "Applied ~$10-22.",
+     "sold_price": 15.0,
+     "source": "category range (golf polo)",
+     "title": "F&G Tech polo XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "brand recorded verbatim as F&G Tech. Possibly the Fairway & Greene golf line but the tag does not spell it out - confirm before listing under that name. Fiber content not printed.",
+   "confidence": "medium",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "fine white pinstripe on red performance knit, yellow embroidered Myopia Hunt Club emblem",
+   "id": 18,
+   "images": [
+    {
+     "id": -18,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "018",
+   "market_price": 50.0,
+   "market_rationale": "Base 25.00 (median of 1 entered comp price(s))  +50% Logo = Myopia Hunt Club (Hamilton, MA; est. 1875; hosted 4 early US Opens) \u2014 one of the oldest/most prestigious US golf clubs. Authentic club-logo golf polos carry a collector premium. NOTE: +% is a grounded ESTIMATE (from club-logo polos asking $30-75), tune it.  = 37.50  [2026-07-31]",
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 1,
+     "kind": "comp",
+     "observed_price": 25.0,
+     "text": "Baseline: used Fairway & Greene polo (no club logo). F&G used run $15-40; e.g. Poshmark $20.",
+     "url": "https://poshmark.com/brand/Fairway_&_Greene-Men-Shirts-Polos"
+    },
+    {
+     "adjustment_pct": 50.0,
+     "applied": 1,
+     "id": 2,
+     "kind": "detail",
+     "observed_price": null,
+     "text": "Logo = Myopia Hunt Club (Hamilton, MA; est. 1875; hosted 4 early US Opens) \u2014 one of the oldest/most prestigious US golf clubs. Authentic club-logo golf polos carry a collector premium. NOTE: +% is a grounded ESTIMATE (from club-logo polos asking $30-75), tune it.",
+     "url": null
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 3,
+     "kind": "note",
+     "observed_price": null,
+     "text": "UPPER BOUND: KJUS Myopia Hunt Club polo, pre-owned ASKING $67-75 \u2014 pricier brand than F&G, and asking not sold. Not used as the base.",
+     "url": "https://www.ebay.com/shop/myopia-hunt-club?_nkw=myopia+hunt+club"
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 4,
+     "kind": "note",
+     "observed_price": null,
+     "text": "Closest comp: Fairway & Greene Myopia Hunt Club polo (pink, L) actively listed on eBay - check its SOLD price.",
+     "url": "https://www.ebay.com/itm/226312519657"
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 5,
+     "kind": "note",
+     "observed_price": null,
+     "text": "CAVEATS: confirm the tag is truly Fairway & Greene (not a generic 'F&G Tech') and the logo is authentic Myopia. All figures are ASKING prices - verify eBay Sold before pricing firm.",
+     "url": null
+    }
+   ],
+   "size": "XL",
+   "tag_text": "F&G TECH printed inside collar with crest logo / XL / MADE IN CHINA"
+  },
+  {
+   "brand": "Izod",
+   "category": "polo",
+   "colorway": "faded slate blue with white and yellow birdseye collar trim",
+   "comps": [
+    {
+     "notes": "Applied ~$6-15. Womens; faded. List accordingly.",
+     "sold_price": 10.0,
+     "source": "category range (womens polo, faded)",
+     "title": "Izod LADIES polo XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "WOMENS garment - tag explicitly reads LADIES. Do not list as mens. Colour is noticeably faded/washed.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "small tonal navy embroidered logo on left chest, contrast white/blue/yellow striped collar and cuff trim",
+   "id": 19,
+   "images": [
+    {
+     "id": -19,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "019",
+   "market_price": 10.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL (LADIES)",
+   "tag_text": "LADIES / 100% COTTON / MADE IN PHILIPPINES / XL / REVERSE FOR CARE. Second label: IZOD with crossed golf clubs"
+  },
+  {
+   "brand": "Tommy Bahama",
+   "category": "polo",
+   "colorway": "periwinkle blue tonal tropical jacquard",
+   "comps": [
+    {
+     "notes": "BATCH 2 STANDOUT. Licensed MLB Tommy Bahama retails $110-140 new; these hold value. No direct sold price found - realistic est ~$40-70. Confirm with eBay sold filter.",
+     "sold_price": 55.0,
+     "source": "mlbshop/tommybahama retail; no direct sold",
+     "title": "Tommy Bahama MLB Kansas City Royals polo"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Tommy Bahama MLB-licensed Kansas City Royals polo. Contrast cream interior placket.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "all-over tonal palm-and-hibiscus jacquard weave, cream embroidered KC (Kansas City Royals) on left chest, tonal blue embroidered marlin, white woven flag tab at side seam",
+   "id": 20,
+   "images": [
+    {
+     "id": -20,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "020",
+   "market_price": 55.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "XL TG / MADE IN VIETNAM - FABRIQUE AU VIETNAM. Woven Tommy Bahama script label at interior placket."
+  },
+  {
+   "brand": "Travis Mathew",
+   "category": "polo",
+   "colorway": "grey-teal birdseye with pale mint interior",
+   "comps": [
+    {
+     "notes": "Retail ~$100 new; used $10-40. Realistic ~$15-30.",
+     "sold_price": 22.0,
+     "source": "ebay/poshmark (asking + few sold)",
+     "title": "Travis Mathew polo XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "desirable golf brand with steady resale demand. Country of origin not legible in the tag shots.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "fine two-tone birdseye weave, small cream TM logo on left chest, travis mathew script printed inside, three-button placket, contrast side vents",
+   "id": 21,
+   "images": [
+    {
+     "id": -21,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "021",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "XL / MADE IN (illegible in frame). Woven label: travis mathew signature script with TM monogram"
+  },
+  {
+   "brand": "Old Varsity Brand",
+   "category": "polo",
+   "colorway": "red",
+   "comps": [
+    {
+     "notes": "Applied ~$10-20; collar tear lowers it. Disclose damage.",
+     "sold_price": 15.0,
+     "source": "category range (licensed polo, damaged)",
+     "title": "Old Varsity Brand Utah polo XXL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "DAMAGE: collar seam at the brand tag is torn with loose blue and white threads pulled free. Disclose the tear when listing.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "1990s (per owner, identified from the tag in hand)",
+   "graphic": "UTAH UTES arched in white embroidery around the circle-U drum-and-feather Utes logo on left chest",
+   "id": 22,
+   "images": [
+    {
+     "id": -22,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "022",
+   "market_price": 20.0,
+   "market_rationale": "Base 20.00 (median of 1 entered comp price(s))  = 20.00  [2026-09-09]",
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 9,
+     "kind": "comp",
+     "observed_price": 20.0,
+     "text": "Old Varsity Brand is a CURRENT mass-market licensed college brand (sold new on Walmart/Amazon for many schools) -- not a vintage/heritage label; the retro name is branding, not age. Real resale range $13-25. Comparable: Old Varsity Brand Clemson Tigers polo sold on Poshmark.",
+     "url": "https://poshmark.com/brand/Old_Varsity_Brand"
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 10,
+     "kind": "note",
+     "observed_price": null,
+     "text": "Owner correction: the only damage is the torn collar/tag seam, which can be trimmed off. Not representative of the garment body. Condition bumped Significant Wear -> Signs of Wear; re-inspect after trimming, may grade higher.",
+     "url": null
+    },
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 11,
+     "kind": "note",
+     "observed_price": null,
+     "text": "Owner identifies this specific tag as 1990s production. I have no photo of an RN#/made-in/fiber tag to independently corroborate, and my earlier claim that the brand's current retail presence rules out a 90s date was a reasoning error -- current sales don't preclude an older individual garment. Could not find resale data that cleanly separates confirmed-vintage OVB pricing from the general $13-25 range already used; the $20 market price stands on the real comp, not a vintage premium, absent further evidence.",
+     "url": null
+    }
+   ],
+   "size": "XXL",
+   "tag_text": "OVB - old varsity brand (navy woven label). Goodwill price tag: Men Short Slv Shirt, $7.99, 15 Jul, GP, size XXL marked"
+  },
+  {
+   "brand": "Brooks Brothers",
+   "category": "polo",
+   "colorway": "light blue with navy, yellow and coral vertical stripes",
+   "comps": [
+    {
+     "notes": "GENUINE SOLD comps: $11.93, $15.00, $19.95, $25.00. Realistic ~$12-25. Solid confidence on this range.",
+     "sold_price": 18.0,
+     "source": "mercari/ebay (REAL SOLD DATA)",
+     "title": "Brooks Brothers St Andrews Links golf polo"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "St Andrews Links co-branded golf line - stronger than a standard Brooks Brothers polo",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "multi-width vertical stripe pique, navy solid collar and placket, green rubberised shield patch with crossed golf clubs in a wreath on left chest",
+   "id": 23,
+   "images": [
+    {
+     "id": -23,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "023",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": "65% cotton / 35% polyester",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XXL",
+   "tag_text": "Brooks Brothers - THE OFFICIAL CLOTHIER OF St Andrews Links (green and gold woven label) / XXL / 65% COTTON 35% POLYESTER / MADE IN CHINA"
+  },
+  {
+   "brand": "Linksoul",
+   "category": "polo",
+   "colorway": "cream / off-white with fine charcoal pinstripe",
+   "comps": [
+    {
+     "notes": "Listings $18-35, many under $20. Realistic ~$15-30. NOTE possible chest discolouration (needs_review) would push to low end.",
+     "sold_price": 22.0,
+     "source": "ebay (asking, many under $20)",
+     "title": "Linksoul golf polo L"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "POSSIBLE DISCOLOURATION: a faint pink/lilac cast shows across the chest and body in the overhead shot. May be a lighting artifact rather than staining - inspect in person before listing. Fiber content not printed on the tag.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "fine vertical pinstripe, two-button placket with dark buttons, square LINKSOUL woven patch at the hem",
+   "id": 24,
+   "images": [
+    {
+     "id": -24,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "024",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "MADE IN VIETNAM / LINKSOUL / L / Tempus Fugit"
+  },
+  {
+   "brand": "Cross Creek",
+   "category": "polo",
+   "colorway": "navy and cream basketweave jacquard",
+   "comps": [
+    {
+     "notes": "One sold $20; range $9-39. Jamaica vintage adds slight premium.",
+     "sold_price": 22.0,
+     "source": "ebay/grailed (searched)",
+     "title": "Vintage Cross Creek Jamaica polo"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Jamaica-made, consistent with 1990s production. Era is inferred from origin and label, not stated.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "1990s (INFERRED from Made in Jamaica production and label style; no date on tag)",
+   "graphic": "all-over navy/cream textured basketweave knit, navy and cream striped ribbed collar and cuffs, cream side panel",
+   "id": 25,
+   "images": [
+    {
+     "id": -25,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "025",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "Cross Creek CLASSICS (green label, gold script, red border) / 100% COTTON / L / MADE IN JAMAICA"
+  },
+  {
+   "brand": "Antigua",
+   "category": "polo",
+   "colorway": "red with white shoulder piping",
+   "comps": [
+    {
+     "notes": "Applied ~$15-28.",
+     "sold_price": 20.0,
+     "source": "category range (Antigua licensed polo)",
+     "title": "Antigua Utah polo L"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "licensed University of Utah golf-style polo",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "UTAH arched in white embroidery around the circle-U drum-and-feather Utes logo on left chest, textured waffle pique knit, red ANTIGUA woven patch at hem",
+   "id": 26,
+   "images": [
+    {
+     "id": -26,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "026",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": "63% cotton / 37% polyester",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "L/G/G / MADE IN SRI LANKA - FAIT AU SRI LANKA - HECHO EN SRI LANKA / CA#18212 / RN#50999 / 63% COTTON 37% POLYESTER. Woven ANTIGUA label at placket."
+  },
+  {
+   "brand": "PJ Paul Jones",
+   "category": "button-up",
+   "colorway": "brown with cream/tan pattern",
+   "comps": [
+    {
+     "notes": "Applied ~$14-28. 70s-revival pattern in demand.",
+     "sold_price": 20.0,
+     "source": "category range (retro knit button-up)",
+     "title": "PJ Paul Jones retro knit shirt XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "short-sleeve knit button-up in a 70s-revival pattern - the retro look is currently in demand even though the brand itself is contemporary",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "all-over retro geometric knit pattern - horizontal chain/wave links in cream and tan on brown, solid brown ribbed collar, sleeves and hem, full button placket",
+   "id": 27,
+   "images": [
+    {
+     "id": -27,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "027",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "PJ PAUL JONES / XL (navy woven label at side seam)"
+  },
+  {
+   "brand": "William Murray",
+   "category": "button-up",
+   "colorway": "heathered navy",
+   "comps": [
+    {
+     "notes": "Retail ~$95 new. Used SS button-downs observed ~$25-40. Brand cachet (Bill Murray) supports upper end in good condition.",
+     "sold_price": 35.0,
+     "source": "ebay/williammurraygolf retail",
+     "title": "William Murray short-sleeve button-up"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "GROUPING CONFIRMED: re-examined IMG_5436 (overhead) and IMG_5440 (script detail) directly -- fabric weave and heathered navy/grey-blue tone match; the William Murray script sits along the back neck/yoke seam of the same garment, just under closer, more direct lighting than the flat overhead shot (heathered fabric shifts tone under different light). One shirt, one colourway, not a mixed-in photo. Bill Murray golf label, strong resale demand.",
+   "confidence": "medium",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "heathered navy short-sleeve button-up with single chest pocket, contrast plaid inner placket printed with THE MORE RELAXED YOU ARE, THE BETTER YOU ARE AT EVERYTHING., cream William Murray script print, woven logo tab at the hem",
+   "id": 55,
+   "images": [
+    {
+     "id": -55,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "028",
+   "market_price": 35.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "William Murray - WHERE GOLF MEETS IRREVERENCE AND FUN INSPIRES STYLE (navy and yellow label) / X-Large / Made in China"
+  },
+  {
+   "brand": "Bobby Chan",
+   "category": "button-up",
+   "colorway": "powder blue with cream floral print",
+   "comps": [
+    {
+     "notes": "Silk camp shirts common; observed $15-20 range, one sold ~$7. Realistic ~$15-22. Size unknown - measure before listing.",
+     "sold_price": 18.0,
+     "source": "ebay/picclick (mostly asking, few sold)",
+     "title": "Bobby Chan 100% silk camp shirt"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "size tag not captured in any of the three photos - measure before listing. Silk camp shirts have a strong resale market.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "large-scale cream hibiscus and orchid outline print on powder blue, camp collar, single chest pocket, short sleeve",
+   "id": 28,
+   "images": [
+    {
+     "id": -28,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "029",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": "100% silk",
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": null,
+   "tag_text": "BOBBY CHAN (gold woven label) / 100% SILK / RN 39743 / MADE IN CHINA / CARE SEE REVERSE"
+  },
+  {
+   "brand": "BC Ethic",
+   "category": "button-up",
+   "colorway": "cream / bone",
+   "comps": [
+    {
+     "notes": "One Mercari sold ~$24; listings ~$34-37. Niche Y2K lounge collector brand, US-made supports upper end. Realistic ~$24-37.",
+     "sold_price": 30.0,
+     "source": "mercari/ebay (one sold + asking)",
+     "title": "BC Ethic Lounge button-up, US-made"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "BC Ethic is a collected Y2K lounge/swing-revival label and this one is US-made, which collectors pay more for. Era inferred from the label, not dated on the tag.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "late 1990s - early 2000s (INFERRED from BC Ethic Lounge branding and US production)",
+   "graphic": "textured basketweave cream fabric, tan embroidered fleur-de-lis ornament with black BCE monogram on left chest, single flap chest pocket, tonal buttons",
+   "id": 29,
+   "images": [
+    {
+     "id": -29,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "030",
+   "market_price": 30.0,
+   "market_rationale": null,
+   "material": "46% acetate / 54% rayon",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "BC Ethic Lounge - SMOOTH FITS (blue and white woven label) / MADE IN U.S.A. / STYLE: B4268-SS / CUT: 4625 / 46% ACETATE 54% RAYON / LARGE"
+  },
+  {
+   "brand": "Columbia",
+   "category": "button-up",
+   "colorway": "cream / off-white with navy, slate blue and yellow print",
+   "comps": [
+    {
+     "notes": "PFG a strong resale category; used ~$18-30. Possible spotting on cream ground would push lower.",
+     "sold_price": 24.0,
+     "source": "ebay (searched; popular category)",
+     "title": "Columbia PFG vented fishing shirt"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "POSSIBLE SPOTTING: several small dark specks visible on the cream ground in the overhead and collar shots. Could be part of the print's speckle detail rather than staining - inspect in person. Fiber content not captured. Vented back yoke intact.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "all-over woodblock-style tropical print - sailfish, marlin, mahi, monstera leaves, yellow hibiscus and faded palm silhouettes. Camp collar, single flap chest pocket, grey PFG Performance Fishing Gear triangle patch at the hem, mesh-vented back yoke.",
+   "id": 30,
+   "images": [
+    {
+     "id": -30,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "031",
+   "market_price": 24.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 7,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "Columbia Sportswear Company / L/G / MADE IN INDIA - FABRIQUE EN INDE. Woven Columbia label at collar, embroidered PFG - PERFORMANCE FISHING GEAR patch at hem."
+  },
+  {
+   "brand": "Mountain Hardwear",
+   "category": "button-up",
+   "colorway": "tan / cream with grey and charcoal plaid",
+   "comps": [
+    {
+     "notes": "Applied ~$15-30. Outdoor brand.",
+     "sold_price": 22.0,
+     "source": "category range (outdoor SS shirt)",
+     "title": "Mountain Hardwear plaid shirt M"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "fabric reads as soft/lightweight. Fiber content not captured in the tag shot.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "large-scale windowpane plaid in tan, grey and charcoal, single chest pocket, short sleeve, lightweight woven",
+   "id": 31,
+   "images": [
+    {
+     "id": -31,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "032",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "MOUNTAIN HARD WEAR (black label with nut logo) / MENS - HOMMES / MADE IN INDIA - FABRIQUE EN INDE / M"
+  },
+  {
+   "brand": "lululemon",
+   "category": "shorts",
+   "colorway": "tan / khaki with black liner",
+   "comps": [
+    {
+     "notes": "Used $30-40. OFF-LIST bottoms but genuinely valuable. DAMAGE: ink marks need cleaning - would drop to ~$20.",
+     "sold_price": 32.0,
+     "source": "ebay/sidelineswap (searched)",
+     "title": "lululemon lined shorts M"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "GROUPING CONFIRMED: re-examined IMG_5459/5461/5462 directly -- same crinkle-textured tan nylon fabric and matching black waistband trim throughout. One garment, not a mixed-in item. DAMAGE (unaffected by the above): clear dark blue ink/pen marks near the back seam (IMG_5461), needs cleaning and must be disclosed.",
+   "confidence": "medium",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "lined athletic short with elasticated drawcord waist, tonal lululemon logo tab at the hem of the waistband",
+   "id": 32,
+   "images": [
+    {
+     "id": -32,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "033",
+   "market_price": 32.0,
+   "market_rationale": null,
+   "material": "body 85% nylon / 15% elastane; pockets 100% recycled polyester",
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "M / Designed in Vancouver / Made in Bangladesh / Body: 85% NYLON, 15% ELASTANE / Pockets: 100% RECYCLED POLYESTER / Exclusive of decoration / Wash with like colours / RM 104259 / LNTZAR05 / 22-2 / E4"
+  },
+  {
+   "brand": "Banana Republic",
+   "category": "shorts",
+   "colorway": "olive green with tonal palm-leaf line print",
+   "comps": [
+    {
+     "notes": "Applied ~$10-22. OFF-LIST.",
+     "sold_price": 15.0,
+     "source": "category range (BR shorts)",
+     "title": "Banana Republic palm shorts M"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "heavily creased from storage. Bottoms, outside the six flip categories.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "tonal cream palm/banana-leaf outline print on olive, 8 inch Easy Short, elasticated drawcord waist, contrast cream pocket bags",
+   "id": 33,
+   "images": [
+    {
+     "id": -33,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "034",
+   "market_price": 15.0,
+   "market_rationale": null,
+   "material": "98% cotton / 2% spandex (elastane)",
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "BANANA REPUBLIC 8\" EASY SHORT / M / MADE IN SRI LANKA / RN 54023 / US/GB: 98% COTTON, 2% SPANDEX/ELASTANE / Imported by Gap (UK) Holdings Limited / CA 17897"
+  },
+  {
+   "brand": "Mitchell & Ness",
+   "category": "hat",
+   "colorway": "cream / bone with black underbrim",
+   "comps": [
+    {
+     "notes": "CANNOT PRICE YET: value depends entirely on the team/mascot I could not identify, and cap needs cleaning. M&N vintage NBA snapbacks generally $25-50, licensed hardwood-classics more. Resolve team first, then comp.",
+     "sold_price": null,
+     "source": "blocked - team unidentified",
+     "title": "Mitchell & Ness Nostalgia Co. NBA cap"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "TEAM NOT CONFIRMED - do not list a team name until the mascot is identified; Mitchell & Ness reproduces many vintage NBA marks and a wrong call here is a returns risk. SOILING: visible grey/brown discolouration across the cream crown and brim, most obvious in IMG_5467 and IMG_5469. Needs cleaning. Size/fit type not captured.",
+   "confidence": "medium",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": null,
+   "graphic": "embroidered cartoon mascot dunking a gold basketball, in a blue and red uniform with white/red striped socks; the jersey letter may be a D. Tonal cream Mitchell & Ness script embroidered on the wearer's left panel.",
+   "id": 34,
+   "images": [
+    {
+     "id": -34,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hat.svg"
+    }
+   ],
+   "lot": "035",
+   "market_price": null,
+   "market_rationale": null,
+   "material": "85% acrylic / 15% wool",
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 5,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": null,
+   "tag_text": "NOSTALGIA CO. / Mitchell & Ness / PHILADELPHIA, PA. / HECHO EN CHINA / 85% ACRYLIC 15% WOOL / MADE IN CHINA. Goodwill price tag: Accessories, $5.99, 15 Jul, VR"
+  },
+  {
+   "brand": "Zara",
+   "category": "polo",
+   "colorway": "light grey / dove grey",
+   "comps": [
+    {
+     "notes": "Applied ~$10-22.",
+     "sold_price": 15.0,
+     "source": "category range (Zara knit polo)",
+     "title": "Zara knit polo L"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "knit sweater-polo, no graphics. Fiber content not captured in the tag shot.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": null,
+   "graphic": "plain fine-gauge knit short-sleeve polo, two-button placket with dark tonal buttons, ribbed collar, cuffs and hem",
+   "id": 35,
+   "images": [
+    {
+     "id": -35,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "036",
+   "market_price": 15.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "ZARA / EUR L  USA L  MEX 42 / MADE IN BANGLADESH"
+  },
+  {
+   "brand": "John Deere",
+   "category": "hat",
+   "colorway": "forest green crown with tan / cream brim",
+   "comps": [
+    {
+     "notes": "REVISED DOWN from $20-45. User found a near-identical JD cap listed $12 OBO that has NOT sold - so realistic clearing price ~$8-12, not a vintage premium. Item is returned anyway.",
+     "sold_price": 11.0,
+     "source": "ebay live listing (user-observed)",
+     "title": "Vintage 90s John Deere Cyrk snapback"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "plastic snap adjuster intact. Cyrk Inc was a 1990s promotional-goods manufacturer, which supports the era estimate - but it is an inference, not stated. Vintage John Deere caps have an established collector market.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": "1990s (INFERRED from the Cyrk maker label and snapback construction; no date present)",
+   "graphic": "embroidered John Deere leaping-deer trademark in tan on the front panel with JOHN DEERE lettering alongside, tan brim and button",
+   "id": 36,
+   "images": [
+    {
+     "id": -36,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hat.svg"
+    }
+   ],
+   "lot": "037",
+   "market_price": 11.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 6,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "adjustable (snapback)",
+   "tag_text": "JOHN DEERE - NOTHING RUNS LIKE A DEERE (black and green woven label). Maker label inside reads cyrk. Green plastic snapback adjuster. Goodwill tag attached but not legible."
+  },
+  {
+   "brand": "Goodfellow & Co",
+   "category": "shorts",
+   "colorway": "light grey / stone",
+   "comps": [
+    {
+     "notes": "Applied ~$5-12. OFF-LIST, minimal value.",
+     "sold_price": 8.0,
+     "source": "category range (Target house shorts)",
+     "title": "Goodfellow shorts M grey"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Target house brand, minimal resale value. Bottoms, outside the six flip categories.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": null,
+   "graphic": "plain flat-front pull-on short with elasticated waist and white drawcord, side seam pockets",
+   "id": 37,
+   "images": [
+    {
+     "id": -37,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "038",
+   "market_price": 8.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 3,
+   "priority": "low",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "Goodfellow & CO / M / MADE IN BANGLADESH"
+  },
+  {
+   "brand": "Goodfellow & Co",
+   "category": "shorts",
+   "colorway": "camel / tan",
+   "comps": [
+    {
+     "notes": "Applied ~$5-12. OFF-LIST, minimal value.",
+     "sold_price": 8.0,
+     "source": "category range (Target house shorts)",
+     "title": "Goodfellow shorts M camel"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Target house brand, minimal resale value. Bottoms, outside the six flip categories.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": null,
+   "graphic": "plain pull-on short with elasticated waist and cream flat drawcord, side seam pockets",
+   "id": 38,
+   "images": [
+    {
+     "id": -38,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "039",
+   "market_price": 8.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 2,
+   "priority": "low",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "Goodfellow & CO / M / MADE IN VIETNAM"
+  },
+  {
+   "brand": "adidas Golf",
+   "category": "polo",
+   "colorway": "pale lavender with navy and blue grid check",
+   "comps": [
+    {
+     "notes": "Applied ~$15-28.",
+     "sold_price": 20.0,
+     "source": "category range (adidas golf polo)",
+     "title": "adidas Golf grid polo M"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "performance golf knit. Fiber content and country of origin not legible in the collar print.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "fine navy/blue windowpane grid check on pale lavender performance knit, cream adidas badge-of-sport logo on left chest, three-button placket",
+   "id": 39,
+   "images": [
+    {
+     "id": -39,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "040",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "adidas GOLF printed inside collar / M. Goodwill tag attached at the collar but not legible in frame."
+  },
+  {
+   "brand": "Alexander Julian Colours",
+   "category": "polo",
+   "colorway": "oatmeal / cream",
+   "comps": [
+    {
+     "notes": "Applied ~$12-26. Vintage jacquard detail helps.",
+     "sold_price": 18.0,
+     "source": "category range (vintage jacquard polo)",
+     "title": "Alexander Julian Colours polo M"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Maldives production is an unusual origin. Tonal jacquard and engraved buttons are good vintage-detail selling points. Era inferred, not stated.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "1990s (INFERRED from the Alexander Julian Colours label era; no date on tag)",
+   "graphic": "all-over tonal paisley-and-scroll jacquard knit in cream on oatmeal, ribbed collar and cuffs, two-button placket with cream buttons engraved COLOURS",
+   "id": 40,
+   "images": [
+    {
+     "id": -40,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "041",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "ALEXANDER JULIAN COLOURS (navy label, gold script, green and red stripe) / M / MADE IN MALDIVES / 100% COTTON"
+  },
+  {
+   "brand": "Greg Norman",
+   "category": "polo",
+   "colorway": "coral / salmon with fine white pinstripes",
+   "comps": [
+    {
+     "notes": "New ~$29-35; used golf polo ~$12-22.",
+     "sold_price": 18.0,
+     "source": "ebay/retail (searched)",
+     "title": "Greg Norman ML75 polo XXL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "performance golf polo, ML75 line. Fiber content not printed.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "fine white pinstripe on coral performance jersey, mesh-textured collar, two-button placket, ML75 PlayDry branding printed inside collar",
+   "id": 41,
+   "images": [
+    {
+     "id": -41,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "042",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XXL",
+   "tag_text": "GREG NORMAN signature / ML75 / PLAYDRY / XX L/EE G / MADE IN LESOTHO - HECHO EN LESOTO"
+  },
+  {
+   "brand": "Chaps",
+   "category": "polo",
+   "colorway": "navy with bold red and white vertical stripes",
+   "comps": [
+    {
+     "notes": "Applied ~$14-28. Bold vertical stripe on-trend.",
+     "sold_price": 20.0,
+     "source": "category range (bold-stripe polo)",
+     "title": "Chaps striped polo XL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "bold vertical stripe pattern is currently in demand. Some lint and light pilling visible on the navy.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "wide alternating red and double-white vertical stripes on navy pique, cream embroidered square-and-wreath Chaps crest on left chest, light blue chambray-look inner collar",
+   "id": 42,
+   "images": [
+    {
+     "id": -42,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "043",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "CHAPS EST. 1978 / NATURAL STRETCH / XL/TG/EG / MADE IN INDIA - FABRIQUE EN INDE - HECHO EN INDIA"
+  },
+  {
+   "brand": null,
+   "category": "jacket",
+   "colorway": "navy with red and cream colourblock panels",
+   "comps": [
+    {
+     "notes": "CANNOT PRICE: brand label unreadable. Reshoot the tag to identify. Retro colourblock styling has demand IF a known brand.",
+     "sold_price": null,
+     "source": "blocked - brand unidentified",
+     "title": "Unidentified colourblock pullover jacket M"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "BRAND NOT IDENTIFIED - the woven label is washed out and unreadable in all three shots; needs a reshoot. Retro colourblock warm-up styling has good demand if the brand turns out to be a known one.",
+   "confidence": "medium",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": null,
+   "graphic": "retro colourblock athletic pullover - navy body with red chest and hem bands and cream sleeve wedges, ribbed navy cuffs and hem, short front zip",
+   "id": 43,
+   "images": [
+    {
+     "id": -43,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/jacket.svg"
+    }
+   ],
+   "lot": "044",
+   "market_price": null,
+   "market_rationale": null,
+   "material": "100% polyester",
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "brand label is cream/tan with red script, not legible in these frames / M / 100% POLYESTER / MADE IN THAILAND / SEE REVERSE"
+  },
+  {
+   "brand": "Disney",
+   "category": "hoodie",
+   "colorway": "black / faded black",
+   "comps": [
+    {
+     "notes": "NOT rare - same katakana Mickey design sold NEW at Hot Topic/BoxLunch. Used $15-40. Realistic ~$15-30. Earlier strong-demand flag was overstated.",
+     "sold_price": 22.0,
+     "source": "ebay/hottopic/boxlunch (retail + resale)",
+     "title": "Disney katakana Mickey hoodie"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "CONFIRMED via FTC RN lookup: RN 54485 = American Eagle Outfitters, Inc. directly -- this is a genuine AE Tailgate x Disney licensed piece (corrected from an earlier mistranscription that read the tag as RN 56485). Also visually confirmed the Disney collar tag and the Tailgate care tag are sewn into the same black waffle-knit neckline in IMG_5501/IMG_5502 -- one garment, not two mixed-up items. Japanese-language Mickey graphics (katakana Mikkii Mausu) have strong resale demand.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "Mickey Mouse peeking out from behind red Japanese katakana reading MIKKII MAUSU (Mickey Mouse) down the chest, white gloves and yellow shoes. Pullover hood with drawcord and kangaroo pocket.",
+   "id": 56,
+   "images": [
+    {
+     "id": -56,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "045",
+   "market_price": 22.0,
+   "market_rationale": null,
+   "material": "96% cotton / 4% other fiber",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "Disney (script inside collar) / L/G/G / MADE IN VIETNAM / Mad Engine, LLC - www.madengine.com / (C) Disney. SECOND TAG: TAILGATE / MADE IN VIETNAM / RN 54485 / CA 03873 / RFC# AEM120605U9A / 96% COTTON 4% OTHER FIBER / COLOR MAY TRANSFER WHEN NEW, WASH ONCE SEPARATELY IN COLD WATER"
+  },
+  {
+   "brand": "Coleman",
+   "category": "jacket",
+   "colorway": "cream, black and grey plaid",
+   "comps": [
+    {
+     "notes": "MSRP $55-100. Used $15-70 (examples $35, $70). Realistic ~$25-45. Seasonal (fall/winter) demand. XLT tall size narrows buyers slightly.",
+     "sold_price": 35.0,
+     "source": "poshmark/ebay (asking + few sold)",
+     "title": "Coleman sherpa-lined flannel shirt jacket"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "sherpa-lined flannel shirt jackets have strong seasonal demand. XLT is a tall size - note that in the listing, it affects fit expectations.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "heavy cotton flannel plaid shirt-jacket with cream sherpa-lined body and hood, quilted nylon sleeve lining, two flap chest pockets, buttons engraved COLEMAN OUTDOORS",
+   "id": 45,
+   "images": [
+    {
+     "id": -45,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/jacket.svg"
+    }
+   ],
+   "lot": "046",
+   "market_price": 35.0,
+   "market_rationale": null,
+   "material": "shell 100% cotton; sherpa lining 70% acrylic / 30% nylon; body lining 100% nylon",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "XLT",
+   "tag_text": "COLEMAN OUTDOORS (navy woven patch, green and red border) / MENS XLT / SHELL: 100% COTTON / LINING: 70% ACRYLIC, 30% NYLON / LINING: 100% NYLON / MADE IN BANGLADESH / REVERSE FOR CARE"
+  },
+  {
+   "brand": "Under Armour",
+   "category": "hoodie",
+   "colorway": "black with red drawcords",
+   "comps": [
+    {
+     "notes": "Applied ~$20-35. UA + licensed helps.",
+     "sold_price": 28.0,
+     "source": "category range (UA licensed hoodie)",
+     "title": "Under Armour Utah hoodie L"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "performance mesh-textured shell with brushed fleece interior. Fiber content not printed.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "red rubberised square patch with the circle-U drum-and-feather Utah logo and UTAH wordmark on the chest, tonal Under Armour logo on the sleeve, fleece-lined hood, red flat drawcords with red cord locks",
+   "id": 46,
+   "images": [
+    {
+     "id": -46,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/hoodie.svg"
+    }
+   ],
+   "lot": "047",
+   "market_price": 28.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "Under Armour logo printed inside hood / LG/G/G / MADE IN VIETNAM - FABRIQUE AU VIETNAM - HECHO EN VIETNAM"
+  },
+  {
+   "brand": "Travis Mathew",
+   "category": "shorts",
+   "colorway": "blue-grey chambray / heathered denim look",
+   "comps": [
+    {
+     "notes": "Retail $35-99; used ~$22-40. OFF-LIST but desirable brand.",
+     "sold_price": 30.0,
+     "source": "ebay/retail (searched)",
+     "title": "TravisMathew chambray shorts 32"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Older script-logo branding, which predates the block TRAVISMATHEW wordmark. Off-list category but a genuinely desirable brand - worth comps despite being bottoms.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "flat-front performance short, welt back pockets, black woven travis mathew script tab at the hip, light blue travis mathew script printed on the back pocket",
+   "id": 47,
+   "images": [
+    {
+     "id": -47,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "048",
+   "market_price": 30.0,
+   "market_rationale": null,
+   "material": "92% polyester / 8% spandex",
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "32",
+   "tag_text": "travis mathew (script logo with TM monogram) / 32 / 92% POLYESTER 8% SPANDEX / RN# 123280 / CA# 07099 / MADE IN CHINA - FABRIQUE EN CHINE / SEE REVERSE FOR CARE"
+  },
+  {
+   "brand": "TravisMathew",
+   "category": "shorts",
+   "colorway": "dusty rose / clay pink",
+   "comps": [
+    {
+     "notes": "Retail $35-99; used ~$22-40. OFF-LIST but desirable brand.",
+     "sold_price": 30.0,
+     "source": "ebay/retail (searched)",
+     "title": "TravisMathew shorts 34"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Newer block-wordmark branding. Off-list category but a desirable brand - worth comps despite being bottoms.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "flat-front performance short in textured ripstop-look weave, black woven TRAVISMATHEW tab at the hip, small black square TM monogram tab at the pocket",
+   "id": 48,
+   "images": [
+    {
+     "id": -48,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "049",
+   "market_price": 30.0,
+   "market_rationale": null,
+   "material": "88% polyester / 12% elastane",
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "34",
+   "tag_text": "TRAVISMATHEW (block wordmark with TM monogram) / 34 / 88% POLYESTER 12% ELASTANE / RN#123280 / CA#07099 / MADE IN BANGLADESH - FABRIQUE AU BANGLADESH / SEE REVERSE FOR CARE"
+  },
+  {
+   "brand": "Kreative Concepts",
+   "category": "t-shirt",
+   "colorway": "heather grey",
+   "comps": [
+    {
+     "notes": "CANNOT PRICE: brand unidentified. Look up RN 141638 at rn.ftc.gov to name the maker, then comp. Generic perf tee likely $8-15 unless RN reveals a premium brand.",
+     "sold_price": null,
+     "source": "blocked - brand unidentified",
+     "title": "Unbranded heather grey performance tee"
+    },
+    {
+     "notes": "Applied ~8-15, consistent with other unbranded tees. RN 141638 = Kreative Concepts, a private-label manufacturer with no marketable brand recognition.",
+     "sold_price": 12.0,
+     "source": "category range (generic unbranded tee, RN identified but not a resale-relevant brand)",
+     "title": "Unbranded performance tee"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Brand identified via FTC RN 141638 lookup: KREATIVE CONCEPTS (product lines: apparel, stickers, hats, jewelry). Reads as a private-label/custom-merch manufacturer, not a recognizable consumer brand -- no resale premium expected from the name. Size tag still not captured in any photo; measure before listing.",
+   "confidence": "medium",
+   "cost_price": 3.46,
+   "cost_rationale": "Shelf $3.99 x 20% coupon = $3.19, x 8.45% local sales tax = $3.46",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "kept",
+   "est_era": null,
+   "graphic": "plain heather grey performance knit tee, small black abstract logo mark on the lower front, black woven logo tab at the side seam",
+   "id": 49,
+   "images": [
+    {
+     "id": -49,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/t-shirt.svg"
+    }
+   ],
+   "lot": "050",
+   "market_price": 12.0,
+   "market_rationale": null,
+   "material": "85% polyester / 15% cotton",
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [
+    {
+     "adjustment_pct": null,
+     "applied": 1,
+     "id": 12,
+     "kind": "comp",
+     "observed_price": 12.0,
+     "text": "RN 141638 = Kreative Concepts, a private-label/custom-apparel manufacturer, not a known consumer brand. Priced as a generic unbranded performance tee, consistent with other unbranded tees in this catalog (lot 001, 008).",
+     "url": null
+    }
+   ],
+   "size": null,
+   "tag_text": "Designed in Los Angeles / Made in China - Fabrique en Chine / Body: 85% polyester, 15% cotton / CA#57127 / RN 141638 / Wash with like colours"
+  },
+  {
+   "brand": "Columbia",
+   "category": "shorts",
+   "colorway": "khaki / tan with orange interior waistband",
+   "comps": [
+    {
+     "notes": "Applied ~$10-22. OFF-LIST. Some soiling.",
+     "sold_price": 15.0,
+     "source": "category range (Columbia hiking shorts)",
+     "title": "Columbia cargo shorts 34"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "noticeable creasing and some surface soiling on the khaki in the detail shots. Bottoms, outside the six flip categories.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "flat-front hiking short with side seam pockets, navy Columbia woven tab at the hip, contrast orange interior waistband facing",
+   "id": 50,
+   "images": [
+    {
+     "id": -50,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "051",
+   "market_price": 15.0,
+   "market_rationale": null,
+   "material": "shell 100% cotton; lining 65% polyester / 35% cotton",
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 3,
+   "priority": "low",
+   "sell_price": null,
+   "signals": [],
+   "size": "34 x 10",
+   "tag_text": "Columbia Sportswear Company / 34 x 10 / MADE IN INDIA - FABRIQUE EN INDE / SHELL: 100% COTTON / LINING: 65% POLYESTER, 35% COTTON / EXCLUSIVE OF TRIMMING / 221 0421 2911 / AM4471 1491953"
+  },
+  {
+   "brand": "Port Authority",
+   "category": "polo",
+   "colorway": "dark forest green",
+   "comps": [
+    {
+     "notes": "Applied ~$6-15. School-staff logo + possible hole limit it.",
+     "sold_price": 10.0,
+     "source": "category range (faculty polo, poss hole)",
+     "title": "Port Authority faculty polo L"
+    }
+   ],
+   "condition_grade": "Significant Wear",
+   "condition_notes": "POSSIBLE HOLE: a small opening or snag is visible in the knit near the button placket in IMG_5530 - inspect and disclose. Staff/faculty polo for a specific school, which narrows the buyer pool considerably. Fiber content not captured.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "white embroidered circular logo (stylised bird or wave inside a ring) with OLYMPUS HIGH FACULTY in white block lettering on left chest",
+   "id": 51,
+   "images": [
+    {
+     "id": -51,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "052",
+   "market_price": 10.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 1,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "low",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "PORT AUTHORITY (navy woven label) / L / MADE IN VIETNAM"
+  },
+  {
+   "brand": "Banana Republic",
+   "category": "polo",
+   "colorway": "camel / tan with black and white tipped collar and cuffs",
+   "comps": [
+    {
+     "notes": "Genuine vintage (HK production). One Poshmark sold ~$45; range $27-90 depending on style. Realistic ~$30-50.",
+     "sold_price": 40.0,
+     "source": "poshmark/ebay (one sold + asking)",
+     "title": "Vintage Banana Republic Hong Kong polo/knit"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Hong Kong manufacture makes this genuine vintage despite the plain appearance - a better piece than it first looks. Era is inferred from origin, not stated.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "returned",
+   "est_era": "1990s or earlier (INFERRED from Hong Kong production, which Banana Republic phased out; no date on tag)",
+   "graphic": "plain fine-gauge knit polo, contrast black and white striped tipping at the collar, cuffs and hem vents, two tonal buttons",
+   "id": 52,
+   "images": [
+    {
+     "id": -52,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "053",
+   "market_price": 40.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "BANANA REPUBLIC (black label, gold lettering) / MADE IN HONG KONG / 100% COTTON / CA 17897 / L / CARE ON REVERSE"
+  },
+  {
+   "brand": "Brooks Brothers",
+   "category": "polo",
+   "colorway": "navy / dark charcoal navy",
+   "comps": [
+    {
+     "notes": "Applied ~$12-28; cf. St Andrews solds $12-25 (lot 023).",
+     "sold_price": 20.0,
+     "source": "category range (Brooks Bros 1818 polo)",
+     "title": "Brooks Brothers 1818 polo XXL"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "1818 line with Golden Fleece embroidery. Note SLIM FIT in the listing - it changes fit expectations at XXL. Lint and light surface wear visible on the navy.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "gold embroidered Golden Fleece logo (suspended sheep) on left chest, textured pique knit, ribbed collar, two-button placket",
+   "id": 53,
+   "images": [
+    {
+     "id": -53,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "054",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": "100% cotton",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XXL",
+   "tag_text": "Brooks Brothers 1818 (oval logo) / XXL / PERFORMANCE POLO / SLIM FIT / 100% COTTON / MADE IN VIETNAM"
+  },
+  {
+   "brand": "Russell Athletic",
+   "category": "polo",
+   "colorway": "heather red with tonal stripe",
+   "comps": [
+    {
+     "notes": "Applied ~$12-25.",
+     "sold_price": 18.0,
+     "source": "category range (Russell licensed polo)",
+     "title": "Russell Utah polo M"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "licensed University of Utah polo. Fiber content not printed on the collar tag.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "UTAH UTES arched in black embroidery around the circle-U drum-and-feather Utes logo, tonal horizontal stripe heather knit, solid red ribbed collar and cuffs, white Russell R logo printed on the body",
+   "id": 54,
+   "images": [
+    {
+     "id": -54,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/polo.svg"
+    }
+   ],
+   "lot": "055",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "M",
+   "tag_text": "Russell (R logo) / M/M (38-40) / MADE IN BANGLADESH - HECHO EN BANGLADESH"
+  },
+  {
+   "brand": "Bonobos",
+   "category": "button-up",
+   "colorway": "slate blue / washed indigo",
+   "comps": [
+    {
+     "notes": "Applied ~$14-28.",
+     "sold_price": 20.0,
+     "source": "category range (Bonobos SS shirt)",
+     "title": "Bonobos short-sleeve shirt S"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "note SLIM FIT in the listing. Fiber content not captured on the tag shot.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "plain washed cotton short-sleeve button-up, cream buttons, contrast navy inner collar stand, curved hem",
+   "id": 57,
+   "images": [
+    {
+     "id": -57,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "056",
+   "market_price": 20.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 2,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "S",
+   "tag_text": "BONOBOS STRETCH / SLIM FIT / S / Made in Vietnam"
+  },
+  {
+   "brand": "GANT",
+   "category": "button-up",
+   "colorway": "multicolour madras plaid - green, red, blue, purple and yellow",
+   "comps": [
+    {
+     "notes": "Vintage/Ivy madras $20-31. Bright plaid is seasonal-strong.",
+     "sold_price": 25.0,
+     "source": "mercari/poshmark (searched)",
+     "title": "GANT madras short-sleeve shirt"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "bright madras plaid, a strong seasonal pattern. The Fashion Plaid sub-label and RN 16157 are useful for dating if you want to pin the era down.",
+   "confidence": "high",
+   "cost_price": 7.8,
+   "cost_rationale": "Shelf $8.99 x 20% coupon = $7.19, x 8.45% local sales tax = $7.80",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "large-scale bright madras check, single chest pocket, short sleeve, tonal buttons",
+   "id": 58,
+   "images": [
+    {
+     "id": -58,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/button-up.svg"
+    }
+   ],
+   "lot": "057",
+   "market_price": 25.0,
+   "market_rationale": null,
+   "material": "55% cotton / 45% polyester",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "XL",
+   "tag_text": "GANT (navy woven label) / Fashion Plaid / RN 16157 / CB-005 / MADE IN INDONESIA / HALF SLEEVE / XL / 55% COTTON 45% POLYESTER / CARE OVER"
+  },
+  {
+   "brand": "Blizzard Entertainment",
+   "category": "jacket",
+   "colorway": "black body with charcoal grey sleeves and orange pocket lining",
+   "comps": [
+    {
+     "notes": "HIGHEST CEILING in the lot. Same design sold on Blizzard Gear Store; used $18-125. The April-2015 batch = early production unit of a RETAIL jacket, NOT a rare exclusive (real rarities like 2019 D.Va MEKA hit $300+). Realistic ~$50-125 by condition. Do not market as rare pre-release.",
+     "sold_price": 85.0,
+     "source": "ebay/poshmark (asking + some sold)",
+     "title": "Blizzard Overwatch hooded varsity jacket"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Standard retail design -- the same Overwatch varsity jacket sold on Blizzard's own Gear Store; used examples run -125. The April 2015 batch code is an early production unit of that RETAIL jacket, NOT a rare pre-release exclusive (genuine rarities like the 2019 D.Va MEKA jacket hit + -- this is not that). Realistic -125 by condition. Do not market as rare pre-release/promo.",
+   "confidence": "high",
+   "cost_price": 8.67,
+   "cost_rationale": "Shelf $9.99 x 20% coupon = $7.99, x 8.45% local sales tax = $8.67",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": "2015",
+   "graphic": "embroidered white and orange Overwatch circle logo on the chest, OVERWATCH in white block lettering with orange diamond accents down the front, snap-button varsity front, ribbed hem and cuffs, hood, orange-lined welt pockets",
+   "id": 59,
+   "images": [
+    {
+     "id": -59,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/jacket.svg"
+    }
+   ],
+   "lot": "058",
+   "market_price": 85.0,
+   "market_rationale": null,
+   "material": "100% polyester",
+   "needs_review": 0,
+   "off_list": 0,
+   "photo_count": 4,
+   "priority": "high",
+   "sell_price": null,
+   "signals": [],
+   "size": "L",
+   "tag_text": "BLIZZARD ENTERTAINMENT - EMBRACE YOUR INNER GEEK - (C)2015 Blizzard Entertainment, Inc. All Rights Reserved / VISIT US AT: gear.blizzard.com / PO BOX 18979 IRVINE, CA 92623 / BATCH ID JNA-PSA-OW) 041515 / 100% POLYESTER / MADE IN CHINA / L"
+  },
+  {
+   "brand": "Nike Golf",
+   "category": "shorts",
+   "colorway": "khaki / tan",
+   "comps": [
+    {
+     "notes": "Applied ~$12-25. OFF-LIST.",
+     "sold_price": 18.0,
+     "source": "category range (Nike Golf shorts)",
+     "title": "Nike Golf Dri-Fit shorts 32"
+    }
+   ],
+   "condition_grade": "Signs of Wear",
+   "condition_notes": "Dri-Fit golf short. Bottoms, outside the six flip categories. Fiber content not printed on the tag.",
+   "confidence": "high",
+   "cost_price": 4.33,
+   "cost_rationale": "Shelf $4.99 x 20% coupon = $3.99, x 8.45% local sales tax = $4.33",
+   "cost_source": "flat category price + 8.45% local tax (one trip)",
+   "disposition": "flip",
+   "est_era": null,
+   "graphic": "flat-front golf short, tonal embroidered Nike swoosh above the back welt pocket, belt loops",
+   "id": 60,
+   "images": [
+    {
+     "id": -60,
+     "orig_name": "illustration (real photos stay offline)",
+     "seq": 0,
+     "shot_type": "illustration",
+     "work_path": "img/shorts.svg"
+    }
+   ],
+   "lot": "059",
+   "market_price": 18.0,
+   "market_rationale": null,
+   "material": null,
+   "needs_review": 0,
+   "off_list": 1,
+   "photo_count": 3,
+   "priority": "normal",
+   "sell_price": null,
+   "signals": [],
+   "size": "32 / M",
+   "tag_text": "NIKE GOLF / 32 / M / MADE IN CHINA - FABRIQUE EN CHINE / DRI-FIT / nikebetterworld.com"
+  }
+ ],
+ "summary": {
+  "categories": [
+   "button-up",
+   "crewneck",
+   "hat",
+   "hoodie",
+   "jacket",
+   "polo",
+   "shorts",
+   "t-shirt"
+  ],
+  "comps": 60,
+  "data_updated": "2026-09-10",
+  "est_profit_flip": 850.16,
+  "flip": 50,
+  "kept": 1,
+  "market_flip": 1218.5,
+  "paid_flip": 368.34,
+  "photos": 184,
+  "pieces": 59,
+  "returned": 8,
+  "signals": 12
+ }
+}
