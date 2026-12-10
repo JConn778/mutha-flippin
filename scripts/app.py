@@ -7,6 +7,7 @@ Serves an editable web UI over flip.db and the photos in work/. Everything runs
 on localhost only; nothing leaves your machine.
 """
 import base64
+import io
 import json
 import mimetypes
 import os
@@ -172,6 +173,8 @@ class Handler(BaseHTTPRequestHandler):
                 cats = [r[0] for r in con.execute(
                     "SELECT DISTINCT category FROM items WHERE category IS NOT NULL ORDER BY 1")]
             return self.send_json({"categories": cats})
+        if u.path == "/api/ebay.csv":
+            return self.ebay_csv()
         if u.path == "/api/gitstatus":
             return self.send_json(self.git_status())
         if u.path == "/img":
@@ -199,6 +202,8 @@ class Handler(BaseHTTPRequestHandler):
     # ---- POST / DELETE ---------------------------------------------------
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path == "/api/item":
+            return self.create_item()
         m = re.fullmatch(r"/api/item/(\d+)", u.path)
         if m:
             return self.update_item(int(m.group(1)))
@@ -217,6 +222,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_DELETE(self):
         u = urlparse(self.path)
+        m = re.fullmatch(r"/api/item/(\d+)", u.path)
+        if m:
+            return self.delete_item(int(m.group(1)))
         m = re.fullmatch(r"/api/photo/(\d+)", u.path)
         if m:
             return self.remove_photo(int(m.group(1)))
@@ -268,6 +276,42 @@ class Handler(BaseHTTPRequestHandler):
                             (calc["final"], rationale, item_id))
                 con.commit()
             return self.send_json({"calc": calc, "item": item_payload(con, item_id)})
+
+    def create_item(self):
+        """New blank piece with the next lot number; edits then go through update_item."""
+        data = self.read_json()
+        with db() as con:
+            nxt = con.execute("SELECT COALESCE(MAX(CAST(lot AS INTEGER)), 0) + 1 FROM items").fetchone()[0]
+            cur = con.execute(
+                "INSERT INTO items (lot, category, disposition, priority, confidence, identified_at) "
+                "VALUES (?, ?, 'flip', 'normal', 'medium', CURRENT_TIMESTAMP)",
+                ("%03d" % nxt, data.get("category") or "t-shirt"))
+            con.commit()
+            return self.send_json({"item": item_payload(con, cur.lastrowid)})
+
+    def delete_item(self, item_id):
+        """Remove a piece. Its comps and signals go with it; its photos stay in
+        work/ and are just unlinked, so nothing on disk is lost."""
+        with db() as con:
+            cur = con.execute("DELETE FROM items WHERE id=?", (item_id,))
+            if cur.rowcount == 0:
+                return self.send_json({"error": "not found"}, 404)
+            con.commit()
+            return self.send_json({"ok": True})
+
+    def ebay_csv(self):
+        import ebay_export  # scripts/ebay_export.py
+        with db() as con:
+            rows, _ = ebay_export.db_rows(con)
+        buf = io.StringIO()
+        ebay_export.write_csv(buf, rows)
+        body = buf.getvalue().encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/csv; charset=utf-8")
+        self.send_header("Content-Disposition", 'attachment; filename="ebay_staging.csv"')
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def update_item(self, item_id):
         data = self.read_json()

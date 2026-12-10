@@ -1,60 +1,116 @@
-/* Static stand-in for scripts/app.py, so the real dashboard (scripts/dashboard.html,
-   copied to dashboard.html by lantern/build.sh) runs with no server.
+/* Browser backend for Mutha-Flippin.
 
-   - Item data comes from data.json, which is exported from flip.db.
-   - Edits, signals and repricing are kept in this browser only (localStorage) as a
-     patch on top of data.json, so new data from the repo still shows through.
-   - The page opens read-only. "Edit" turns on editing; "Reset" clears your copy.
-   - compute_reprice below mirrors compute_reprice() in scripts/app.py: same
-     arithmetic (median of applied comp prices, else the current market price,
-     times each % adjustment, rounded to cents). Keep the two in step. */
+   The page is the real dashboard (scripts/dashboard.html, copied to index.html by
+   lantern/build.sh). It talks to a server through fetch("/api/..."); this file
+   answers those calls inside the browser instead, so the whole app runs with no
+   server. Everything is stored in this browser (IndexedDB), photos included.
+
+   - First visit: the sample haul from data.json (exported from flip.db) is loaded.
+     Until the visitor changes something, a newer sample replaces it automatically.
+   - Data menu: export / import a backup file, start empty, restore the sample.
+   - Three functions mirror Python in scripts/ so both apps give the same numbers:
+       computeReprice  <-> compute_reprice()            in scripts/app.py
+       titleFor, descriptionFor, listingRows
+                       <-> title_for(), description_for(), listing_rows()
+                                                         in scripts/ebay_export.py
+     lantern/check_parity.js compares them on every build (warn-only). */
 (function () {
   "use strict";
-  const KEY = "mutha-flippin:lantern:v1";
-  const MODE_KEY = "mutha-flippin:lantern:edit";
+
+  // ---------------------------------------------------------------- storage --
+  const DB_NAME = "mutha-flippin", STORE = "kv";
+  const memory = new Map();
+  let idbPromise = null, persistent = true;
+  function idb() {
+    if (!idbPromise) idbPromise = new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open(DB_NAME, 1);
+        r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    }).catch(() => { persistent = false; return null; });
+    return idbPromise;
+  }
+  async function tx(mode, fn) {
+    const db = await idb();
+    if (!db) return fn(null);
+    return new Promise((res, rej) => {
+      const t = db.transaction(STORE, mode), st = t.objectStore(STORE);
+      let out; Promise.resolve(fn(st)).then(v => { out = v; });
+      t.oncomplete = () => res(out);
+      t.onerror = t.onabort = () => rej(t.error);
+    });
+  }
+  const req = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const kv = {
+    get: k => tx("readonly", st => st ? req(st.get(k)) : memory.get(k)),
+    set: (k, v) => tx("readwrite", st => { if (st) st.put(v, k); else memory.set(k, v); }),
+    del: k => tx("readwrite", st => { if (st) st.delete(k); else memory.delete(k); }),
+    keys: () => tx("readonly", st => st ? req(st.getAllKeys()) : [...memory.keys()]),
+  };
+
+  // ------------------------------------------------------------------ state --
+  // S = { seed, touched, items: [...], next: {item, sig, photo} }
+  // Items use the same shape as scripts/app.py item_payload(). Photos the visitor
+  // adds live under "photo:<id>" as Blobs and appear in item.images with
+  // work_path "idb:<id>". Items without photos show their category drawing.
+  let S = null, SAMPLE = null, SAMPLE_HASH = "";
+  const URLS = {};
+  const ILLUSTRATED = ["t-shirt", "button-up", "polo", "hoodie", "crewneck", "jacket", "hat", "shorts"];
+
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  function sampleState() {
+    const items = clone(SAMPLE.items).map(it => { it.images = (it.images || []).filter(im => im.id > 0); return it; });
+    return { seed: SAMPLE_HASH, touched: false, items,
+      next: { item: Math.max(0, ...items.map(i => i.id)) + 1, sig: -1, photo: 1 } };
+  }
+  async function save() {
+    S.touched = true;
+    try { await kv.set("state", S); }
+    catch (e) { alert("Couldn't save: this browser is out of storage space. Export a backup from the Data menu, then remove some photos."); }
+    if (navigator.storage && navigator.storage.persist && !save.asked) { save.asked = true; navigator.storage.persist().catch(() => {}); }
+  }
+
+  let ready = null;
+  function load() {
+    if (ready) return ready;
+    ready = (async () => {
+      const text = await origFetch("data.json", { cache: "no-cache" }).then(r => r.text());
+      SAMPLE = JSON.parse(text); SAMPLE_HASH = hash(text);
+      let st = null; try { st = await kv.get("state"); } catch (e) {}
+      if (!st || (!st.touched && st.seed !== SAMPLE_HASH)) { st = sampleState(); try { await kv.set("state", st); } catch (e) {} }
+      S = st;
+      for (const k of await kv.keys()) {
+        if (typeof k === "string" && k.startsWith("photo:")) {
+          const rec = await kv.get(k);
+          if (rec && rec.blob) URLS[k.slice(6)] = URL.createObjectURL(rec.blob);
+        }
+      }
+      if (!persistent) toast("This browser is blocking storage (private window?). Changes last until you close the tab. Use Data, then Export backup, to keep them.", 0);
+    })();
+    return ready;
+  }
+
+  function illustration(it) {
+    const cat = ILLUSTRATED.includes(it.category) ? it.category : "other";
+    return { id: 0, orig_name: "drawing (add your own photos)", work_path: "img/" + cat + ".svg", shot_type: "drawing", seq: 0 };
+  }
+  function view(it) {
+    const v = clone(it);
+    if (!v.images.length) v.images = [illustration(v)];
+    return v;
+  }
+  const find = id => S.items.find(i => i.id === id);
+
   const EDITABLE = {
     category: "s", brand: "s", size: "s", colorway: "s", material: "s", graphic: "s",
     tag_text: "s", est_era: "s", condition_notes: "s", condition_grade: "s",
     confidence: "s", priority: "s", disposition: "s",
     needs_review: "i", off_list: "i", cost_price: "f", market_price: "f", sell_price: "f",
   };
-
-  // ---- local patch store --------------------------------------------------
-  const store = {
-    read() {
-      try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
-    },
-    write(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} },
-    clear() { try { localStorage.removeItem(KEY); } catch (e) {} },
-  };
-  let PATCH = store.read() || { fields: {}, added: {}, removed: [], nextSig: 1 };
-  const save = () => { store.write(PATCH); updateBar(); };
-  const editCount = () => {
-    const ids = new Set(Object.keys(PATCH.fields));
-    Object.keys(PATCH.added).forEach(k => PATCH.added[k].length && ids.add(k));
-    PATCH.removed.forEach(r => ids.add(String(r.item)));
-    return ids.size;
-  };
-
-  let BASE = null; // { summary, items }
-  const loadBase = () => BASE ? Promise.resolve(BASE)
-    : origFetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(j => (BASE = j));
-
-  function item(id) {
-    const b = BASE.items.find(i => i.id === id);
-    if (!b) return null;
-    const it = JSON.parse(JSON.stringify(b));
-    Object.assign(it, PATCH.fields[id] || {});
-    const gone = new Set(PATCH.removed.map(r => r.sig));
-    it.signals = it.signals.filter(s => !gone.has(s.id)).concat(PATCH.added[id] || []);
-    return it;
-  }
-  const items = () => BASE.items.map(i => item(i.id));
-
-  function setFields(id, obj) {
-    PATCH.fields[id] = Object.assign(PATCH.fields[id] || {}, obj);
-  }
-
   function coerce(col, v) {
     if (v === null || v === undefined || v === "") return null;
     const t = EDITABLE[col];
@@ -64,7 +120,7 @@
   }
   const num = v => (v === null || v === undefined || v === "" || isNaN(parseFloat(v))) ? null : parseFloat(v);
 
-  // ---- repricing: mirror of compute_reprice() in scripts/app.py ------------
+  // ------------------------------------- repricing (mirror of app.py) --------
   function median(a) {
     const s = a.slice().sort((x, y) => x - y), n = s.length;
     if (!n) return null;
@@ -88,70 +144,177 @@
     return { base, base_source: baseSrc, adjustments, final, comp_prices: compPrices, prev_market: prev,
       unpriced, changed: final != null && prev != null && final !== prev };
   }
-  const fmt = (n) => Number(n).toFixed(2);
-  const today = () => new Date().toISOString().slice(0, 10);
 
-  // ---- routes ---------------------------------------------------------------
+  // ------------------------------- eBay CSV (mirror of ebay_export.py) -------
+  const CONDITION_TEXT = { "Mint": "Pre-owned - Excellent", "Near Mint": "Pre-owned - Excellent",
+    "Signs of Wear": "Pre-owned - Good", "Significant Wear": "Pre-owned - Fair" };
+  const CATEGORY_WORD = { "t-shirt": "T-Shirt", "button-up": "Button-Up Shirt", "polo": "Polo",
+    "hoodie": "Hoodie", "crewneck": "Sweatshirt", "jacket": "Jacket", "hat": "Hat", "shorts": "Shorts" };
+  const FIELDS = ["SKU", "Title", "Description", "Category_hint", "Brand", "Size", "Color",
+    "Material", "Price", "Quantity", "ConditionText", "Photos", "NeedsReview"];
+  const firstColour = c => (c || "").split(" with ")[0].split(" / ")[0];
+  function titleFor(it) {
+    const cat = CATEGORY_WORD[it.category] ?? (it.category || "");
+    const parts = [it.brand, cat].filter(Boolean);
+    if (it.size) parts.push(`Size ${it.size}`);
+    if (it.colorway) parts.push(firstColour(it.colorway));
+    let title = parts.join(" ");
+    if (it.graphic) {
+      let clause = it.graphic.split(",")[0].split(" - ")[0].trim();
+      const budget = 80 - title.length - 1;
+      if (budget > 10) {
+        if (clause.length > budget) { clause = clause.slice(0, budget); const i = clause.lastIndexOf(" "); if (i >= 0) clause = clause.slice(0, i); }
+        if (clause) title = `${title} ${clause}`.trim();
+      }
+    }
+    return title.slice(0, 80).replace(/\s+$/, "");
+  }
+  function descriptionFor(it) {
+    const lines = [];
+    const head = [it.brand, CATEGORY_WORD[it.category] ?? it.category].filter(Boolean).join(" ");
+    lines.push(`<b>${head || "Item"}</b>` + (it.size ? ` — Size ${it.size}` : ""));
+    if (it.colorway) lines.push(`Color: ${it.colorway}`);
+    if (it.material) lines.push(`Material: ${it.material}`);
+    if (it.graphic) lines.push(`Details: ${it.graphic}`);
+    if (it.tag_text) lines.push(`Tag reads: ${it.tag_text}`);
+    const grade = it.condition_grade || "Pre-owned";
+    lines.push(`Condition: ${grade}` + (it.condition_notes ? ` — ${it.condition_notes}` : ""));
+    lines.push("From a smoke-free home. Ships promptly. See photos for full condition detail.");
+    return lines.join("<br>");
+  }
+  function listingRows(items, photosFor) {
+    const rows = [], skipped = [];
+    const sorted = items.slice().sort((a, b) => (parseInt(a.lot, 10) || 0) - (parseInt(b.lot, 10) || 0));
+    for (const it of sorted) {
+      if ((it.disposition || "flip") !== "flip") continue;
+      const price = it.sell_price != null ? it.sell_price : it.market_price;
+      if (price == null) { skipped.push(it.lot); continue; }
+      rows.push({ SKU: `MF-${it.lot}`, Title: titleFor(it), Description: descriptionFor(it),
+        Category_hint: it.category ?? "", Brand: it.brand || "", Size: it.size || "",
+        Color: firstColour(it.colorway), Material: it.material || "", Price: Number(price).toFixed(2),
+        Quantity: 1, ConditionText: CONDITION_TEXT[it.condition_grade] || "Pre-owned - Good",
+        Photos: (photosFor ? photosFor(it) : []).join("; "), NeedsReview: it.needs_review ? "YES" : "" });
+    }
+    return { rows, skipped };
+  }
+  function toCSV(rows) {
+    const q = v => { v = String(v ?? ""); return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+    return [FIELDS.join(","), ...rows.map(r => FIELDS.map(f => q(r[f])).join(","))].join("\r\n") + "\r\n";
+  }
+  window.MF_PARITY = { computeReprice, titleFor, descriptionFor, listingRows, toCSV }; // used by lantern/check_parity.js
+
+  // ------------------------------------------------------------- photos -------
+  function readAsBlob(dataUrl) { return fetch(dataUrl).then(r => r.blob()); }
+  function downscale(blob, max = 1600) {
+    return new Promise(res => {
+      const url = URL.createObjectURL(blob), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => res(b || blob), "image/jpeg", 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+      img.src = url;
+    });
+  }
+  async function deletePhotoBlob(pid) {
+    await kv.del("photo:" + pid);
+    if (URLS[pid]) { URL.revokeObjectURL(URLS[pid]); delete URLS[pid]; }
+  }
+
+  // -------------------------------------------------------------- routes ------
   const json = (obj, status) => new Response(JSON.stringify(obj),
     { status: status || 200, headers: { "Content-Type": "application/json" } });
-  const readOnly = () => json({ error: "Read-only. Press Edit at the top to try changes (they stay in your browser)." }, 403);
 
   async function route(path, method, body) {
-    await loadBase();
+    await load();
     let m;
-    if (method === "GET" && path === "/api/items") return json({ items: items() });
+    if (method === "GET" && path === "/api/items") return json({ items: S.items.slice()
+      .sort((a, b) => (parseInt(a.lot, 10) || 0) - (parseInt(b.lot, 10) || 0)).map(view) });
     if (method === "GET" && path === "/api/meta")
-      return json({ categories: [...new Set(BASE.items.map(i => i.category).filter(Boolean))].sort() });
+      return json({ categories: [...new Set(S.items.map(i => i.category).filter(Boolean))].sort() });
     if (method === "GET" && path === "/api/gitstatus") return json({ dirty: false, files: 0, ahead: 0 });
+    if (method === "GET" && path === "/api/ebay.csv") {
+      const { rows } = listingRows(S.items, it => it.images.map(im => im.orig_name));
+      return new Response(toCSV(rows), { headers: { "Content-Type": "text/csv; charset=utf-8" } });
+    }
 
+    if (method === "POST" && path === "/api/item") {
+      const lot = String(Math.max(0, ...S.items.map(i => parseInt(i.lot, 10) || 0)) + 1).padStart(3, "0");
+      const it = { id: S.next.item++, lot, category: (body && body.category) || "t-shirt",
+        brand: null, size: null, colorway: null, material: null, graphic: null, tag_text: null,
+        est_era: null, condition_notes: null, condition_grade: null, confidence: "medium",
+        needs_review: 0, off_list: 0, priority: "normal", disposition: "flip",
+        cost_price: null, cost_source: null, cost_rationale: null, market_price: null,
+        market_rationale: null, sell_price: null, comps: [], signals: [], images: [] };
+      S.items.push(it); await save();
+      return json({ item: view(it) });
+    }
     if (method === "POST" && (m = path.match(/^\/api\/item\/(\d+)$/))) {
-      if (!editing()) return readOnly();
-      const id = +m[1]; if (!item(id)) return json({ error: "not found" }, 404);
-      const upd = {};
-      for (const [k, v] of Object.entries(body || {})) if (k in EDITABLE) upd[k] = coerce(k, v);
-      if (!Object.keys(upd).length) return json({ error: "no editable fields" }, 400);
-      setFields(id, upd); save();
-      return json({ item: item(id) });
+      const it = find(+m[1]); if (!it) return json({ error: "not found" }, 404);
+      let n = 0;
+      for (const [k, v] of Object.entries(body || {})) if (k in EDITABLE) { it[k] = coerce(k, v); n++; }
+      if (!n) return json({ error: "no editable fields" }, 400);
+      await save(); return json({ item: view(it) });
+    }
+    if (method === "DELETE" && (m = path.match(/^\/api\/item\/(\d+)$/))) {
+      const i = S.items.findIndex(x => x.id === +m[1]); if (i < 0) return json({ error: "not found" }, 404);
+      const [gone] = S.items.splice(i, 1);
+      for (const im of gone.images) await deletePhotoBlob(im.id);
+      await save(); return json({ ok: true });
+    }
+    if (method === "POST" && (m = path.match(/^\/api\/item\/(\d+)\/photo$/))) {
+      const it = find(+m[1]); if (!it) return json({ error: "item not found" }, 404);
+      const raw = await readAsBlob(body.data_base64);
+      const small = await downscale(raw);
+      if (!small) { alert(`"${body.filename}" can't be shown in a browser (HEIC photos often can't). Save it as JPEG and add it again.`); return json({ error: "unsupported image" }, 400); }
+      const pid = S.next.photo++;
+      try { await kv.set("photo:" + pid, { blob: small, name: body.filename }); }
+      catch (e) { alert("Out of storage space for photos. Export a backup, then remove some photos."); return json({ error: "quota" }, 507); }
+      URLS[pid] = URL.createObjectURL(small);
+      it.images.push({ id: pid, orig_name: body.filename || "photo.jpg", work_path: "idb:" + pid,
+        shot_type: body.shot_type || "detail", seq: it.images.length });
+      await save(); return json({ item: view(it) });
+    }
+    if (method === "DELETE" && (m = path.match(/^\/api\/photo\/(-?\d+)$/))) {
+      const pid = +m[1], it = S.items.find(x => x.images.some(im => im.id === pid));
+      if (!it) return json({ item: null }); // the drawing isn't a stored photo; nothing to remove
+      it.images = it.images.filter(im => im.id !== pid);
+      await deletePhotoBlob(pid); await save();
+      return json({ item: view(it) });
     }
     if (method === "POST" && (m = path.match(/^\/api\/item\/(\d+)\/signal$/))) {
-      if (!editing()) return readOnly();
-      const id = +m[1]; if (!item(id)) return json({ error: "item not found" }, 404);
+      const it = find(+m[1]); if (!it) return json({ error: "item not found" }, 404);
       const d = body || {};
-      const sig = { id: -(PATCH.nextSig++), kind: (d.kind || "note").trim(),
+      it.signals.push({ id: S.next.sig--, kind: (d.kind || "note").trim(),
         text: (d.text || "").trim() || null, url: (d.url || "").trim() || null,
         observed_price: num(d.observed_price), adjustment_pct: num(d.adjustment_pct),
-        applied: d.applied === false ? 0 : 1, local: true };
-      (PATCH.added[id] = PATCH.added[id] || []).push(sig); save();
-      return json({ item: item(id) });
-    }
-    if (method === "POST" && (m = path.match(/^\/api\/item\/(\d+)\/reprice$/))) {
-      const id = +m[1]; let it = item(id); if (!it) return json({ error: "item not found" }, 404);
-      const calc = computeReprice(it);
-      if (body && body.apply) {
-        if (!editing()) return readOnly();
-        if (calc.final != null) {
-          const parts = [`Base ${fmt(calc.base)} (${calc.base_source})`];
-          for (const a of calc.adjustments) parts.push(`${a.pct > 0 ? "+" : ""}${a.pct}% ${a.text || a.kind}`);
-          parts.push(`= ${fmt(calc.final)}`);
-          setFields(id, { market_price: calc.final, market_rationale: parts.join("  ") + `  [${today()}, your browser]` });
-          save(); it = item(id);
-        }
-      }
-      return json({ calc, item: it });
+        applied: d.applied === false ? 0 : 1 });
+      await save(); return json({ item: view(it) });
     }
     if (method === "DELETE" && (m = path.match(/^\/api\/signal\/(-?\d+)$/))) {
-      if (!editing()) return readOnly();
-      const sid = +m[1];
-      for (const [iid, list] of Object.entries(PATCH.added)) {
-        const i = list.findIndex(s => s.id === sid);
-        if (i >= 0) { list.splice(i, 1); save(); return json({ item: item(+iid) }); }
-      }
-      const owner = BASE.items.find(it => it.signals.some(s => s.id === sid));
-      if (!owner) return json({ error: "not found" }, 404);
-      PATCH.removed.push({ item: owner.id, sig: sid }); save();
-      return json({ item: item(owner.id) });
+      const sid = +m[1], it = S.items.find(x => x.signals.some(s => s.id === sid));
+      if (!it) return json({ error: "not found" }, 404);
+      it.signals = it.signals.filter(s => s.id !== sid);
+      await save(); return json({ item: view(it) });
     }
-    if (path.startsWith("/api/")) return json({ error: "Not available in the online demo (photos and GitHub saving need the local app)." }, 501);
+    if (method === "POST" && (m = path.match(/^\/api\/item\/(\d+)\/reprice$/))) {
+      const it = find(+m[1]); if (!it) return json({ error: "item not found" }, 404);
+      const calc = computeReprice(it);
+      if (body && body.apply && calc.final != null) {
+        const parts = [`Base ${calc.base.toFixed(2)} (${calc.base_source})`];
+        for (const a of calc.adjustments) parts.push(`${a.pct > 0 ? "+" : ""}${a.pct}% ${a.text || a.kind}`);
+        parts.push(`= ${calc.final.toFixed(2)}`);
+        it.market_price = calc.final;
+        it.market_rationale = parts.join("  ") + `  [${new Date().toISOString().slice(0, 10)}]`;
+        await save();
+      }
+      return json({ calc, item: view(it) });
+    }
+    if (path.startsWith("/api/")) return json({ error: "Not available in the browser version." }, 501);
     return null;
   }
 
@@ -166,71 +329,146 @@
     }
     return origFetch(input, init);
   };
+  window.FLIP_IMG_SRC = p => p.startsWith("idb:") ? (URLS[p.slice(4)] || "img/other.svg") : p;
 
-  // Photos aren't published; each item shows its category illustration.
-  window.FLIP_IMG_SRC = p => p;
-
-  // ---- read-only / edit mode + banner --------------------------------------
-  function editing() { try { return localStorage.getItem(MODE_KEY) === "1"; } catch (e) { return false; } }
-  function setEditing(on) {
-    try { on ? localStorage.setItem(MODE_KEY, "1") : localStorage.removeItem(MODE_KEY); } catch (e) {}
-    applyMode();
+  // ---------------------------------------------- photo identification hook --
+  // Reading tags from photos needs a vision model, which needs a key. Nothing is
+  // wired up until the owner chooses how to provide one. A provider is any object:
+  //   window.MF_IDENTIFIER = {
+  //     name: "…",
+  //     identify(photos /* Blob[] */) → Promise<{ category, brand, size, colorway,
+  //       material, graphic, tag_text, est_era, condition_notes, confidence, needs_review }>
+  //   }
+  // When one is set, the piece editor shows "Identify from photos", which fills the
+  // form fields for review (nothing is saved until Save changes).
+  async function identifyCurrent(btn) {
+    const lot = (document.getElementById("etitle").textContent.match(/Lot (\S+)/) || [])[1];
+    const it = S.items.find(i => i.lot === lot);
+    const photos = [];
+    for (const im of (it ? it.images : [])) { const rec = await kv.get("photo:" + im.id); if (rec) photos.push(rec.blob); }
+    if (!photos.length) { alert("Add the piece's photos first (overhead plus the brand, size and fiber tags)."); return; }
+    btn.disabled = true; btn.textContent = "Reading tags…";
+    try {
+      const f = await window.MF_IDENTIFIER.identify(photos);
+      for (const [k, v] of Object.entries(f || {})) {
+        const el = document.getElementById("f_" + k);
+        if (el && v != null && v !== "") el.value = String(v);
+      }
+      btn.textContent = "Filled in. Check, then Save changes";
+    } catch (e) { alert("Identification failed: " + (e.message || e)); btn.textContent = "Identify from photos"; }
+    btn.disabled = false;
   }
-  function lockFields() {
-    const ro = !editing();
-    document.querySelectorAll("#ebody input, #ebody select, #ebody textarea").forEach(el => {
-      el.disabled = ro;
-      if (el.closest(".sigform")) return;
-      // Read-only: show empty fields as a dash and let long text show in full.
-      if (ro && !el.placeholder) { el.placeholder = "—"; el.dataset.dash = "1"; }
-      if (!ro && el.dataset.dash) { el.placeholder = ""; delete el.dataset.dash; }
-      if (el.tagName === "TEXTAREA") {
-        el.style.height = "";
-        if (ro) el.style.height = Math.max(24, el.scrollHeight) + "px";
+  function addIdentifyButton() {
+    if (!window.MF_IDENTIFIER || document.getElementById("mf-identify")) return;
+    const ph = document.getElementById("photos"); if (!ph) return;
+    const b = document.createElement("button");
+    b.id = "mf-identify"; b.type = "button"; b.textContent = "Identify from photos";
+    b.onclick = () => identifyCurrent(b);
+    ph.after(b);
+  }
+
+  // ---------------------------------------------------- app chrome ------------
+  function toast(msg, ms = 6000) {
+    const t = document.createElement("div");
+    t.className = "mf-toast"; t.setAttribute("role", "status");
+    t.innerHTML = `<span></span><button type="button" aria-label="Dismiss">✕</button>`;
+    t.firstChild.textContent = msg;
+    t.lastChild.onclick = () => t.remove();
+    document.body.appendChild(t);
+    if (ms) setTimeout(() => t.remove(), ms);
+  }
+  function download(name, blob) {
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const blobToDataURL = b => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); });
+
+  async function exportBackup() {
+    await load();
+    const photos = {};
+    for (const it of S.items) for (const im of it.images) {
+      const rec = await kv.get("photo:" + im.id);
+      if (rec) photos[im.id] = { name: rec.name, data: await blobToDataURL(rec.blob) };
+    }
+    const out = { app: "mutha-flippin", version: 1, exported: new Date().toISOString(), state: S, photos };
+    download(`mutha-flippin-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      new Blob([JSON.stringify(out)], { type: "application/json" }));
+  }
+  async function importBackup(file) {
+    let d; try { d = JSON.parse(await file.text()); } catch (e) { alert("That file isn't a Mutha-Flippin backup."); return; }
+    if (!d || d.app !== "mutha-flippin" || !d.state || !Array.isArray(d.state.items)) { alert("That file isn't a Mutha-Flippin backup."); return; }
+    if (!confirm(`Replace everything here with the backup from ${String(d.exported || "").slice(0, 10) || "that file"} (${d.state.items.length} pieces)?`)) return;
+    await clearPhotos();
+    for (const [pid, p] of Object.entries(d.photos || {})) await kv.set("photo:" + pid, { name: p.name, blob: await readAsBlob(p.data) });
+    S = d.state; await save(); location.reload();
+  }
+  async function clearPhotos() {
+    for (const k of await kv.keys()) if (typeof k === "string" && k.startsWith("photo:")) await deletePhotoBlob(k.slice(6));
+  }
+  async function startEmpty() {
+    if (!confirm("Remove every piece and photo and start with an empty inventory? Export a backup first if you want to keep anything.")) return;
+    await load(); await clearPhotos();
+    S.items = []; await save(); location.reload();
+  }
+  async function restoreSample() {
+    if (!confirm("Replace your inventory with the sample haul? Your own pieces and photos will be removed. Export a backup first if you want to keep them.")) return;
+    await load(); await clearPhotos();
+    S = sampleState(); await kv.set("state", S); location.reload();
+  }
+
+  function mount() {
+    // Data menu where the local app's "Save to GitHub" button sits.
+    const slot = document.getElementById("gh").parentElement;
+    const menu = document.createElement("div");
+    menu.className = "mf-menu";
+    menu.innerHTML = `
+      <a class="mf-about-link" href="#about">About &amp; how-to</a>
+      <details class="mf-data"><summary>Data</summary>
+        <div class="mf-pop" role="menu">
+          <button type="button" data-act="export">Export backup</button>
+          <button type="button" data-act="import">Import backup…</button>
+          <button type="button" data-act="ebay">Download eBay CSV</button>
+          <hr>
+          <button type="button" data-act="empty">Start empty</button>
+          <button type="button" data-act="sample">Restore sample haul</button>
+          <p class="mf-note">Saved in this browser only. Export a backup to move it or keep it safe.</p>
+        </div></details>
+      <input type="file" accept="application/json,.json" hidden id="mf-import">`;
+    slot.appendChild(menu);
+    const details = menu.querySelector("details");
+    menu.querySelector(".mf-pop").addEventListener("click", e => {
+      const act = e.target.dataset && e.target.dataset.act; if (!act) return;
+      details.open = false;
+      if (act === "export") exportBackup();
+      if (act === "import") document.getElementById("mf-import").click();
+      if (act === "ebay") window.downloadEbay && window.downloadEbay();
+      if (act === "empty") startEmpty();
+      if (act === "sample") restoreSample();
+    });
+    document.addEventListener("click", e => { if (!menu.contains(e.target)) details.open = false; });
+    document.getElementById("mf-import").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ""; });
+
+    // About screen (hash route #about)
+    const dlg = document.getElementById("about");
+    const sync = () => {
+      if (location.hash === "#about") { if (!dlg.open) dlg.showModal(); }
+      else if (dlg.open) dlg.close();
+    };
+    dlg.addEventListener("close", () => { if (location.hash === "#about") history.replaceState(null, "", location.pathname + location.search); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    window.addEventListener("hashchange", sync); sync();
+
+    new MutationObserver(addIdentifyButton).observe(document.getElementById("ebody"), { childList: true });
+
+    load().then(() => {
+      let seen = false; try { seen = localStorage.getItem("mf-welcomed") === "1"; } catch (e) {}
+      if (!seen && !S.touched) {
+        toast("You're looking at a sample haul. Edit anything, add your own pieces, or choose Data, then Start empty.", 12000);
+        try { localStorage.setItem("mf-welcomed", "1"); } catch (e) {}
       }
     });
   }
-  function applyMode() {
-    document.body.classList.toggle("ro", !editing());
-    lockFields();
-    updateBar();
-  }
-
-  const bar = document.createElement("div");
-  bar.className = "lb-bar";
-  bar.innerHTML = `
-    <a class="lb-back" href="./">&larr; Mutha-Flippin</a>
-    <span class="lb-note">Real inventory data from the repo. Drawings stand in for the photos.
-      <span class="lb-state"></span></span>
-    <span class="lb-actions">
-      <button type="button" class="lb-edit"></button>
-      <button type="button" class="lb-reset">Reset my edits</button>
-    </span>`;
-  function updateBar() {
-    const n = editCount();
-    const st = bar.querySelector(".lb-state");
-    st.textContent = editing()
-      ? (n ? `Editing. ${n} piece${n > 1 ? "s" : ""} changed, saved only in this browser.` : "Editing. Changes are saved only in this browser.")
-      : (n ? `Read-only. You have local edits on ${n} piece${n > 1 ? "s" : ""}.` : "Read-only.");
-    const eb = bar.querySelector(".lb-edit");
-    eb.textContent = editing() ? "Done editing" : "Edit";
-    eb.setAttribute("aria-pressed", editing() ? "true" : "false");
-    bar.querySelector(".lb-reset").hidden = !n;
-  }
-  bar.querySelector(".lb-edit").addEventListener("click", () => setEditing(!editing()));
-  bar.querySelector(".lb-reset").addEventListener("click", () => {
-    if (!confirm("Clear your local edits and go back to the repo's data?")) return;
-    store.clear();
-    PATCH = { fields: {}, added: {}, removed: [], nextSig: 1 };
-    location.reload();
-  });
-
-  function mount() {
-    const header = document.querySelector("header");
-    header.insertBefore(bar, header.firstChild);
-    new MutationObserver(lockFields).observe(document.getElementById("ebody"), { childList: true, subtree: true });
-    applyMode();
-  }
-  if (document.querySelector("header") && document.getElementById("ebody")) mount();
+  if (document.getElementById("gh") && document.getElementById("ebody") && document.getElementById("about")) mount();
   else document.addEventListener("DOMContentLoaded", mount);
 })();

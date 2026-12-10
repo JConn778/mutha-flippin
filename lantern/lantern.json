@@ -1,8 +1,14 @@
 {
   "slug": "mutha-flippin",
   "title": "Mutha-Flippin",
-  "blurb": "A thrift haul cataloged from tag photos, priced against cited resale comps, and turned into eBay listings. Browse the real inventory, then build the same pipeline for your own haul.",
-  "tags": ["resale", "dashboard", "claude", "kit"],
+  "blurb": "Inventory and pricing for thrift resellers. Catalog each piece from its tags, price it from cited resale comps, and export eBay listings. Opens with a real sample haul; start empty for your own.",
+  "tags": [
+    "resale",
+    "inventory",
+    "pricing",
+    "ebay"
+  ],
   "date": "2026-12-09",
-  "cover": "cover.png"
+  "cover": "cover.png",
+  "app": ""
 }
