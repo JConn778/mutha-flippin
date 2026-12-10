@@ -69,3 +69,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .efoot{flex-wrap:wrap}
   #about{padding:18px 18px 22px}
 }
+
+/* Photo ID (bring your own key) dialog */
+#mf-key{width:min(520px,calc(100% - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;line-height:1.5}
+#mf-key::backdrop{background:rgba(0,0,0,.6)}
+#mf-key h2{margin:0 0 8px;color:var(--accent);font-size:22px}
+#mf-key p{margin:0 0 10px}
+#mf-key input,#mf-key select{width:100%}
+#mf-key .mf-note{margin:12px 0 0}
+.mf-key-actions{display:flex;gap:8px;align-items:center;margin-top:16px}
+.mf-key-actions .grow{flex:1}

@@ -331,38 +331,116 @@
   };
   window.FLIP_IMG_SRC = p => p.startsWith("idb:") ? (URLS[p.slice(4)] || "img/other.svg") : p;
 
-  // ---------------------------------------------- photo identification hook --
-  // Reading tags from photos needs a vision model, which needs a key. Nothing is
-  // wired up until the owner chooses how to provide one. A provider is any object:
-  //   window.MF_IDENTIFIER = {
-  //     name: "…",
-  //     identify(photos /* Blob[] */) → Promise<{ category, brand, size, colorway,
-  //       material, graphic, tag_text, est_era, condition_notes, confidence, needs_review }>
-  //   }
-  // When one is set, the piece editor shows "Identify from photos", which fills the
-  // form fields for review (nothing is saved until Save changes).
+  // ------------------------------------------------- photo identification --
+  // Reading tags from photos needs a vision model. The visitor brings their own
+  // Claude API key ("Photo ID" in the Data menu). It is kept only in this browser
+  // (localStorage) and sent only to the Claude API, straight from the browser.
+  // vendor/identify.js (lantern/identify/identify.mjs + the official SDK) loads
+  // only when it's first needed. Any provider with this shape also works:
+  //   window.MF_IDENTIFIER = { name, identify(photos: Blob[]) → Promise<{ category,
+  //     brand, size, colorway, material, graphic, tag_text, est_era, condition_grade,
+  //     condition_notes, confidence, needs_review }> }
+  // Results only fill the form; nothing is saved until Save changes.
+  const KEY_STORE = "mf-claude-key", MODEL_STORE = "mf-claude-model";
+  const lsGet = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const lsSet = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); return true; } catch (e) { return false; } };
+  let vendorPromise = null;
+  function loadVendor() {
+    if (!vendorPromise) vendorPromise = new Promise((res, rej) => {
+      const sc = document.createElement("script");
+      sc.src = "vendor/identify.js"; sc.onload = () => res(window.MFIdentify);
+      sc.onerror = () => { vendorPromise = null; rej(new Error("Couldn't load the identification module.")); };
+      document.head.appendChild(sc);
+    });
+    return vendorPromise;
+  }
+  async function identifier() {
+    if (window.MF_IDENTIFIER && !window.MF_IDENTIFIER.builtin) return window.MF_IDENTIFIER;
+    const key = lsGet(KEY_STORE); if (!key) return null;
+    const lib = await loadVendor();
+    const model = lsGet(MODEL_STORE) || lib.MODELS[0].id;
+    if (!window.MF_IDENTIFIER || window.MF_IDENTIFIER.key !== key || window.MF_IDENTIFIER.name !== model) {
+      window.MF_IDENTIFIER = Object.assign(lib.makeIdentifier({ apiKey: key, model }), { builtin: true, key });
+    }
+    return window.MF_IDENTIFIER;
+  }
+
+  const MODEL_CHOICES = [ // keep in step with MODELS in lantern/identify/identify.mjs
+    ["claude-opus-5-5", "Claude Opus 5.5: most accurate, about $0.06–0.08 per piece"],
+    ["claude-sonnet-5-5", "Claude Sonnet 5.5: about $0.03–0.04 per piece"],
+    ["claude-haiku-5-5", "Claude Haiku 5.5: cheapest, under $0.01 per piece"],
+  ];
+  function keyDialog(then) {
+    let dlg = document.getElementById("mf-key");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.id = "mf-key"; dlg.setAttribute("aria-labelledby", "mf-key-title");
+      dlg.innerHTML = `
+        <form method="dialog" class="ab-close"><button aria-label="Close">✕</button></form>
+        <h2 id="mf-key-title">Photo ID</h2>
+        <p>Claude can read a piece's tag photos and fill in brand, size, fiber, tag text and condition for you to check.
+          It uses <b>your own</b> Claude API key, and the Claude API bills you directly for each piece you identify.</p>
+        <label for="mf-key-input">Claude API key</label>
+        <input id="mf-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+        <label for="mf-key-model">Model</label>
+        <select id="mf-key-model">${MODEL_CHOICES.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select>
+        <p class="mf-note">Your key is saved only in this browser and sent only to the Claude API, straight from this page.
+          Costs are rough, for about 4 photos. Get a key in the Claude Console (console.anthropic.com).
+          Anyone using this browser profile can use the key, so remove it on a shared computer.</p>
+        <div class="mf-key-actions">
+          <button type="button" class="danger" data-k="remove">Remove key</button>
+          <span class="grow"></span>
+          <button type="button" data-k="cancel">Cancel</button>
+          <button type="button" class="save" data-k="save">Save</button>
+        </div>`;
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", e => {
+        if (e.target === dlg) return dlg.close();
+        const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+        if (k === "cancel") return dlg.close();
+        if (k === "remove") { lsSet(KEY_STORE, ""); window.MF_IDENTIFIER = window.MF_IDENTIFIER && window.MF_IDENTIFIER.builtin ? null : window.MF_IDENTIFIER; dlg.close(); toast("Key removed from this browser."); return; }
+        if (k === "save") {
+          const v = dlg.querySelector("#mf-key-input").value.trim();
+          if (!v) { dlg.querySelector("#mf-key-input").focus(); return; }
+          if (!lsSet(KEY_STORE, v) || !lsSet(MODEL_STORE, dlg.querySelector("#mf-key-model").value)) { alert("This browser is blocking storage, so the key can't be saved."); return; }
+          dlg.close(); toast("Saved. Open a piece with photos and press Identify from photos.");
+          if (dlg._then) { const f = dlg._then; dlg._then = null; f(); }
+        }
+      });
+    }
+    dlg.querySelector("#mf-key-input").value = lsGet(KEY_STORE);
+    dlg.querySelector("#mf-key-model").value = lsGet(MODEL_STORE) || MODEL_CHOICES[0][0];
+    dlg.querySelector('[data-k="remove"]').hidden = !lsGet(KEY_STORE);
+    dlg._then = then || null;
+    dlg.showModal();
+  }
+
   async function identifyCurrent(btn) {
     const lot = (document.getElementById("etitle").textContent.match(/Lot (\S+)/) || [])[1];
     const it = S.items.find(i => i.lot === lot);
     const photos = [];
     for (const im of (it ? it.images : [])) { const rec = await kv.get("photo:" + im.id); if (rec) photos.push(rec.blob); }
-    if (!photos.length) { alert("Add the piece's photos first (overhead plus the brand, size and fiber tags)."); return; }
-    btn.disabled = true; btn.textContent = "Reading tags…";
+    if (!photos.length) { alert("Add the piece's photos first: an overhead shot plus the brand, size and fiber tags."); return; }
+    let idf;
+    try { idf = await identifier(); } catch (e) { alert(e.message || e); return; }
+    if (!idf) { keyDialog(() => identifyCurrent(btn)); return; }
+    btn.disabled = true; btn.textContent = `Reading tags (${photos.length} photo${photos.length > 1 ? "s" : ""})…`;
     try {
-      const f = await window.MF_IDENTIFIER.identify(photos);
+      const f = await idf.identify(photos);
+      let n = 0;
       for (const [k, v] of Object.entries(f || {})) {
         const el = document.getElementById("f_" + k);
-        if (el && v != null && v !== "") el.value = String(v);
+        if (el && v != null && v !== "") { el.value = String(v); n++; }
       }
-      btn.textContent = "Filled in. Check, then Save changes";
+      btn.textContent = `Filled ${n} fields. Check them, then Save changes`;
     } catch (e) { alert("Identification failed: " + (e.message || e)); btn.textContent = "Identify from photos"; }
     btn.disabled = false;
   }
   function addIdentifyButton() {
-    if (!window.MF_IDENTIFIER || document.getElementById("mf-identify")) return;
+    if (document.getElementById("mf-identify")) return;
     const ph = document.getElementById("photos"); if (!ph) return;
     const b = document.createElement("button");
     b.id = "mf-identify"; b.type = "button"; b.textContent = "Identify from photos";
+    b.title = "Claude reads the tag photos and fills in the fields (uses your own API key)";
     b.onclick = () => identifyCurrent(b);
     ph.after(b);
   }
@@ -429,6 +507,7 @@
           <button type="button" data-act="export">Export backup</button>
           <button type="button" data-act="import">Import backup…</button>
           <button type="button" data-act="ebay">Download eBay CSV</button>
+          <button type="button" data-act="key">Photo ID: your API key…</button>
           <hr>
           <button type="button" data-act="empty">Start empty</button>
           <button type="button" data-act="sample">Restore sample haul</button>
@@ -443,6 +522,7 @@
       if (act === "export") exportBackup();
       if (act === "import") document.getElementById("mf-import").click();
       if (act === "ebay") window.downloadEbay && window.downloadEbay();
+      if (act === "key") keyDialog();
       if (act === "empty") startEmpty();
       if (act === "sample") restoreSample();
     });

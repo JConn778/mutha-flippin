@@ -10,8 +10,9 @@
   <h3>Using it</h3>
   <ol class="ab-steps">
     <li><b>Add a piece.</b> Press <i>+ Add piece</i>, then add photos: an overhead shot and close-ups of
-      the brand, size and fiber tags. Fill in what the tags actually say. Leave a field empty rather
-      than guess, and set <i>Needs review</i> when something's unclear.</li>
+      the brand, size and fiber tags. Fill in what the tags actually say, or press <i>Identify from
+      photos</i> and Claude reads the tags for you (see <i>Photo ID</i> below). Leave a field empty
+      rather than guess, and set <i>Needs review</i> when something's unclear.</li>
     <li><b>Price it from evidence.</b> Under <i>Market price &amp; evidence</i>, add comps (a sold price
       and a link), details or demand shifts (a % you choose and can justify). <i>Recompute</i> takes the
       median of your comp prices, applies your adjustments, and shows the whole calculation before you
@@ -25,6 +26,12 @@
   <p>Everything, photos included, is saved in this browser on this device and nowhere else. Use
     <b>Data</b>, then <i>Export backup</i>, to keep a copy or move it to another device, and
     <i>Import backup</i> to load one. Clearing your browser's site data erases it.</p>
+
+  <h3>Photo ID (your own Claude key)</h3>
+  <p><i>Identify from photos</i> sends a piece's photos to Claude, which fills in brand, size, fiber, tag text
+    and condition for you to check before saving. It uses your own Claude API key. Add it under <b>Data</b>,
+    then <i>Photo ID</i>. The key stays in this browser and requests go straight to the Claude API, which bills
+    you directly: roughly under $0.01 to $0.08 per piece, depending on the model you pick.</p>
 
   <h3>Doing a whole haul with Claude</h3>
   <p>For a big haul, the same tool runs on your own computer with a few Python scripts. Claude

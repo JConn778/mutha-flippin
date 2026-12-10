@@ -129,6 +129,12 @@ bash lantern/build.sh
   drawings and location hints are redacted.
 - `lantern/make_kit.py`: zips the scripts, plus a schema dumped from `flip.db`,
   into the kit linked from the About screen.
+- **Photo ID** ("Identify from photos" in the piece editor) uses the visitor's own
+  Claude API key, saved only in their browser and sent straight to the Claude API.
+  `lantern/site/vendor/identify.js` bundles `lantern/identify/identify.mjs` with the
+  official Anthropic SDK. It needs npm, so `build.sh` doesn't rebuild it. Run
+  `bash lantern/identify/build-identify.sh` by hand after changing `identify.mjs`
+  or to update the SDK.
 - A warn-only parity check compares the browser copies of `compute_reprice()`
   and the eBay title, description and row logic against the Python in
   `scripts/`. Change both sides together.
