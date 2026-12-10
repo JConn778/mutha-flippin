@@ -17,7 +17,9 @@ Grid of every piece with its photo, filters (category / status / priority / sear
 and live totals. Click any card to edit: category, brand, size, colourway, material,
 graphic, condition grade (Mint / Near Mint / Signs of Wear / Significant Wear), all
 three prices (paid / market / list), status (flip / kept / returned), and to add or
-remove photos. Edits write straight to `flip.db`. Runs on localhost only.
+remove photos. **+ Add piece** starts a new lot, **Delete piece** removes one, and
+**eBay CSV** downloads the staging file (same as `scripts/ebay_export.py`). Edits
+write straight to `flip.db`. Runs on localhost only.
 
 **Save to GitHub** button — checkpoints the DB, commits, and pushes; a live indicator
 shows unsaved changes, so backing up never needs the terminal.
@@ -105,27 +107,38 @@ Resale figures are mostly **asking-price** observations (eBay's sold filter isn'
 web-accessible), so treat them as ceilings. Only a few items have confirmed sold
 comps. Verify against eBay's Sold filter before pricing for real.
 
-## Lantern Bay showcase (`lantern/`)
+## Web app on Lantern Bay (`lantern/`)
 
-A public, read-only copy of the dashboard lives in `lantern/` and is published at
-`/projects/mutha-flippin/` on Lantern Bay. It is generated from this repo, so it
-never needs separate upkeep:
+`lantern/site/` is a browser version of this dashboard, published at
+`/projects/mutha-flippin/` on Lantern Bay. It works fully with no server:
+visitors add pieces and photos, edit, reprice and export the eBay CSV, and
+everything is saved in their own browser, with backup export and import. It
+opens with this repo's inventory as a sample haul, which they can clear. It is
+generated from this repo, so it never needs separate upkeep:
 
 ```
 bash lantern/build.sh
 ```
 
-- `lantern/export.py`: `flip.db` to `lantern/site/data.json`, built with `app.py`'s
-  own payload code. Photos become category drawings and location hints are
-  redacted.
-- `lantern/make_dashboard.py`: `scripts/dashboard.html` to `lantern/site/dashboard.html`,
-  plus a browser-side stand-in for the API (`static-api.js`). Visitors' edits stay
-  in their own browser.
-- `lantern/make_kit.py`: the scripts, plus a schema dumped from `flip.db`, into
-  the downloadable kit.
+- `lantern/make_dashboard.py`: `scripts/dashboard.html` (plus the About screen
+  in `lantern/about.html`) becomes `lantern/site/index.html`.
+  `lantern/site/static-api.js` answers the dashboard's `/api/*` calls inside
+  the browser (IndexedDB).
+- `lantern/export.py`: `flip.db` becomes `lantern/site/data.json`, the sample
+  haul, built with `app.py`'s own payload code. Photos become category
+  drawings and location hints are redacted.
+- `lantern/make_kit.py`: zips the scripts, plus a schema dumped from `flip.db`,
+  into the kit linked from the About screen.
+- **Photo ID** ("Identify from photos" in the piece editor) uses the visitor's own
+  Claude API key, saved only in their browser and sent straight to the Claude API.
+  `lantern/site/vendor/identify.js` bundles `lantern/identify/identify.mjs` with the
+  official Anthropic SDK. It needs npm, so `build.sh` doesn't rebuild it. Run
+  `bash lantern/identify/build-identify.sh` by hand after changing `identify.mjs`
+  or to update the SDK.
+- A warn-only parity check compares the browser copies of `compute_reprice()`
+  and the eBay title, description and row logic against the Python in
+  `scripts/`. Change both sides together.
 
 Commit the output along with your change. `.github/workflows/lantern.yml` tells
 Lantern Bay to redeploy when `lantern/`, `flip.db` or `scripts/` change on `main`.
 That needs the `LANTERN_DISPATCH_TOKEN` secret and is skipped quietly without it.
-If you change `compute_reprice()` in `app.py`, change the matching function in
-`lantern/site/static-api.js` too.

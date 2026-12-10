@@ -1,0 +1,53 @@
+<!-- About screen for the browser version. lantern/make_dashboard.py inserts this
+     into index.html; static-api.js opens it at #about. -->
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog" class="ab-close"><button aria-label="Close">✕</button></form>
+  <h2 id="about-title">Mutha-Flippin</h2>
+  <p class="ab-lede">An inventory and pricing tool for thrift resellers. Catalog each piece from its
+    tags, price it from comps you can cite, and export eBay listings. It opens with a sample haul of
+    real thrifted pieces. Clear it from <b>Data</b> and start on your own.</p>
+
+  <h3>Using it</h3>
+  <ol class="ab-steps">
+    <li><b>Add a piece.</b> Press <i>+ Add piece</i>, then add photos: an overhead shot and close-ups of
+      the brand, size and fiber tags. Fill in what the tags actually say, or press <i>Identify from
+      photos</i> and Claude reads the tags for you (see <i>Photo ID</i> below). Leave a field empty
+      rather than guess, and set <i>Needs review</i> when something's unclear.</li>
+    <li><b>Price it from evidence.</b> Under <i>Market price &amp; evidence</i>, add comps (a sold price
+      and a link), details or demand shifts (a % you choose and can justify). <i>Recompute</i> takes the
+      median of your comp prices, applies your adjustments, and shows the whole calculation before you
+      apply it. It never makes up a premium.</li>
+    <li><b>Export to eBay.</b> <i>eBay CSV</i> builds a staging file for every piece marked flip that
+      has a price: titles of 80 characters or fewer, descriptions from your fields, and eBay's pre-owned
+      condition tiers. Paste its columns into the bulk template you download from Seller Hub.</li>
+  </ol>
+
+  <h3>Your data</h3>
+  <p>Everything, photos included, is saved in this browser on this device and nowhere else. Use
+    <b>Data</b>, then <i>Export backup</i>, to keep a copy or move it to another device, and
+    <i>Import backup</i> to load one. Clearing your browser's site data erases it.</p>
+
+  <h3>Photo ID (your own Claude key)</h3>
+  <p><i>Identify from photos</i> sends a piece's photos to Claude, which fills in brand, size, fiber, tag text
+    and condition for you to check before saving. It uses your own Claude API key. Add it under <b>Data</b>,
+    then <i>Photo ID</i>. The key stays in this browser and requests go straight to the Claude API, which bills
+    you directly: roughly under $0.01 to $0.08 per piece, depending on the model you pick.</p>
+
+  <h3>Doing a whole haul with Claude</h3>
+  <p>For a big haul, the same tool runs on your own computer with a few Python scripts. Claude
+    reads the tag photos and researches comps for you:</p>
+  <ol class="ab-steps">
+    <li><code>scripts/ingest.py</code> converts and orders the photos, then groups them into pieces by the time between shots.</li>
+    <li>Claude identifies each piece from its tags and records it with <code>scripts/record.py</code>. Unclear pieces are flagged, not guessed.</li>
+    <li>Claude finds sold and asking comps and saves each with a price, a source and a note on why it fits.</li>
+    <li><code>scripts/app.py</code> runs this same dashboard locally, with your photos.</li>
+    <li><code>scripts/ebay_export.py</code> and <code>ebay_map.py</code> fill your real eBay bulk template.</li>
+  </ol>
+  <p><a class="ab-btn" href="kit/mutha-flippin-kit.zip" download>Download the kit (.zip)</a>
+    <span class="ab-dim">The scripts, the database schema and the prompts to use with Claude. Needs Python&nbsp;3.</span></p>
+
+  <h3>Why eBay only</h3>
+  <p class="ab-dim">eBay is the only big resale site with an official bulk upload for individual sellers.
+    The other sites have no public self-serve way to do it, and paid crosslisters that drive your
+    logged-in browser can put your account at risk.</p>
+</dialog>

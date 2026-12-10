@@ -1,4 +1,4 @@
-/* Lantern Bay skin for the generated dashboard.html (loaded after the dashboard's own styles). */
+/* Theme and browser-only chrome for the web app (loaded after the dashboard's own styles). */
 :root{
   --bg:#1a110b; --panel:#2a1c12; --panel2:#33231a; --line:rgba(224,172,63,.28);
   --ink:#f6ecd6; --dim:#b9a88a; --accent:#e0ac3f; --good:#8fd19e;
@@ -9,43 +9,73 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1{color:var(--accent)}
 .save{color:#1a110b}
 .thumb{background:#241811}
-.thumb img{object-fit:contain}
+.thumb img{object-fit:cover}
+.thumb img[src^="img/"]{object-fit:contain}
 .d-flip{background:rgba(224,172,63,.16)}
 .lot{background:rgba(26,17,11,.8);color:var(--accent)}
-input:disabled,select:disabled,textarea:disabled{opacity:1;color:var(--ink);background:transparent;
-  border-color:transparent;padding-left:0;cursor:default;-webkit-text-fill-color:var(--ink)}
-select:disabled{appearance:none;-webkit-appearance:none}
-textarea:disabled{resize:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* Not available without the local app */
-#gh,#ghmsg,.addph,.ph .x{display:none!important}
-.ph{cursor:zoom-in}
-.ph .st{display:none} /* the drawing carries its own label */
-input:disabled::placeholder,textarea:disabled::placeholder{color:var(--dim);-webkit-text-fill-color:var(--dim)}
+/* Local-app-only controls */
+#gh,#ghmsg{display:none!important}
+/* The category drawing isn't a stored photo: no remove button or shot label */
+.ph[style*="img/"] .x,.ph[style*="img/"] .st{display:none}
+#mf-identify{margin:-4px 0 12px}
 
-/* Read-only mode */
-body.ro .efoot .save,
-body.ro .sigform,
-body.ro .calc .save,
-body.ro .sig .rm{display:none!important}
+/* Data menu + About link (top right) */
+.mf-menu{display:flex;gap:8px;align-items:center}
+.mf-about-link{color:var(--dim);font-size:13px;text-decoration:none;padding:6px 4px}
+.mf-about-link:hover{color:var(--accent)}
+.mf-data{position:relative}
+.mf-data summary{list-style:none;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+.mf-data summary::-webkit-details-marker{display:none}
+.mf-data summary::after{content:" ▾";color:var(--dim)}
+.mf-data[open] summary{border-color:var(--accent)}
+.mf-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.mf-pop button{background:none;border:none;text-align:left;padding:8px 10px;border-radius:6px;font-size:14px}
+.mf-pop button:hover{background:var(--panel2)}
+.mf-pop hr{border:none;border-top:1px solid var(--line);margin:4px 0}
+.mf-note{margin:6px 10px 4px;font-size:12px;color:var(--dim);line-height:1.4}
 
-/* Banner injected by static-api.js */
-.lb-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-10px -16px 10px;
-  padding:8px 16px;background:#120b07;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
-.lb-back{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
-.lb-back:hover{text-decoration:underline}
-.lb-note{flex:1;min-width:200px}
-.lb-state{color:var(--ink)}
-.lb-actions{display:flex;gap:8px}
-.lb-actions button{padding:5px 12px;font-size:13px}
-.lb-edit[aria-pressed="false"]{background:var(--accent);border-color:var(--accent);color:#1a110b;font-weight:600}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Toast */
+.mf-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:flex;gap:10px;align-items:flex-start;
+  max-width:min(560px,calc(100% - 32px));background:#120b07;border:1px solid var(--accent);border-radius:12px;padding:10px 12px 10px 14px;
+  font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.mf-toast button{background:none;border:none;color:var(--dim);padding:0 2px}
+
+/* About screen */
+#about{width:min(720px,calc(100% - 24px));max-height:calc(100% - 32px);background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:16px;padding:22px 26px 26px;line-height:1.55}
+#about::backdrop{background:rgba(0,0,0,.6)}
+#about h2{margin:0 0 6px;color:var(--accent);font-size:26px}
+#about h3{margin:22px 0 6px;color:var(--accent);font-size:17px}
+#about p{margin:0 0 10px}
+.ab-lede{color:var(--dim);font-size:16px}
+.ab-close{position:sticky;top:0;float:right;margin:-8px -10px 0 0}
+.ab-close button{background:var(--panel2)}
+.ab-steps{margin:0 0 10px;padding-left:20px}
+.ab-steps li{margin-bottom:8px}
+.ab-dim{color:var(--dim);font-size:14px}
+.ab-btn{display:inline-block;background:var(--accent);color:#1a110b;font-weight:700;text-decoration:none;border-radius:9px;padding:8px 14px;margin-right:8px}
+#about code{font:13px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.35);padding:1px 5px;border-radius:4px}
 
 @media (max-width:600px){
-  .lb-note{flex-basis:100%;order:3;min-width:0}
-  .lb-actions{margin-left:auto}
+  .topbar{flex-wrap:wrap}
+  .mf-pop{left:0;right:auto}
   .controls input#q{min-width:0!important;flex:1 1 100%}
   .controls select{flex:1 1 40%}
+  .controls button{flex:1 1 40%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
   .three{grid-template-columns:1fr 1fr}
+  .efoot{flex-wrap:wrap}
+  #about{padding:18px 18px 22px}
 }
+
+/* Photo ID (bring your own key) dialog */
+#mf-key{width:min(520px,calc(100% - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;line-height:1.5}
+#mf-key::backdrop{background:rgba(0,0,0,.6)}
+#mf-key h2{margin:0 0 8px;color:var(--accent);font-size:22px}
+#mf-key p{margin:0 0 10px}
+#mf-key input,#mf-key select{width:100%}
+#mf-key .mf-note{margin:12px 0 0}
+.mf-key-actions{display:flex;gap:8px;align-items:center;margin-top:16px}
+.mf-key-actions .grow{flex:1}
