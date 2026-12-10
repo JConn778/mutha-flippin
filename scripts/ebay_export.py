@@ -82,22 +82,22 @@ def description_for(it):
     return "<br>".join(lines)
 
 
-def main():
-    con = sqlite3.connect(DB)
-    con.row_factory = sqlite3.Row
-    items = con.execute(
-        "SELECT * FROM items WHERE disposition='flip' ORDER BY CAST(lot AS INTEGER)"
-    ).fetchall()
+FIELDS = ["SKU", "Title", "Description", "Category_hint", "Brand", "Size", "Color",
+          "Material", "Price", "Quantity", "ConditionText", "Photos", "NeedsReview"]
 
-    rows = []
-    skipped_no_price = []
+
+def listing_rows(items, photos_for=lambda it: []):
+    """One staging row per flip item that has a price. Returns (rows, skipped_lots).
+    `items` are dict-like item rows; `photos_for(item)` lists its photo paths.
+    The web app (lantern/site/static-api.js) mirrors this; keep them in step."""
+    rows, skipped = [], []
     for it in items:
+        if (it["disposition"] or "flip") != "flip":
+            continue
         price = it["sell_price"] if it["sell_price"] is not None else it["market_price"]
         if price is None:
-            skipped_no_price.append(it["lot"])
+            skipped.append(it["lot"])
             continue
-        photos = [r["work_path"] for r in con.execute(
-            "SELECT work_path FROM images WHERE item_id=? ORDER BY COALESCE(seq,1e9)", (it["id"],))]
         rows.append({
             "SKU": f"MF-{it['lot']}",
             "Title": title_for(it),
@@ -110,14 +110,32 @@ def main():
             "Price": f"{price:.2f}",
             "Quantity": 1,
             "ConditionText": CONDITION_TEXT.get(it["condition_grade"], "Pre-owned - Good"),
-            "Photos": "; ".join(photos),
+            "Photos": "; ".join(photos_for(it)),
             "NeedsReview": "YES" if it["needs_review"] else "",
         })
+    return rows, skipped
 
+
+def write_csv(fh, rows):
+    w = csv.DictWriter(fh, fieldnames=FIELDS)
+    w.writeheader()
+    w.writerows(rows)
+
+
+def db_rows(con):
+    """listing_rows() over flip.db, photos in shot order."""
+    items = con.execute(
+        "SELECT * FROM items WHERE disposition='flip' ORDER BY CAST(lot AS INTEGER)").fetchall()
+    return listing_rows(items, lambda it: [r["work_path"] for r in con.execute(
+        "SELECT work_path FROM images WHERE item_id=? ORDER BY COALESCE(seq,1e9)", (it["id"],))])
+
+
+def main():
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    rows, skipped_no_price = db_rows(con)
     with open(OUT, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else [])
-        w.writeheader()
-        w.writerows(rows)
+        write_csv(fh, rows)
 
     print(f"Wrote {len(rows)} listings to {OUT}")
     if skipped_no_price:
